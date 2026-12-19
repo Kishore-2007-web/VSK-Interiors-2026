@@ -31,28 +31,19 @@ body {
 }
 
 /* Hide Scrollbars */
-.hide-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
+html,
+body,
+#app-wrapper,
 .hide-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
 
-/* Custom Scrollbars */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #ffffff;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #d97706;
-  border-radius: 4px;
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+#app-wrapper::-webkit-scrollbar,
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Interactive Before/After Comparison Slider */
