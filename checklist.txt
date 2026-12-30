@@ -7,7 +7,7 @@ Website upgrade progress
 
 0/11 completed
 [ ] Make the stats hero section into dynamic.
-[ ] Details section remains same.
+[ ] Details section( No need to change it).
 [ ] Improve the Services section.
 [ ] Update About Materials and its details; improve the UI.
 [ ] Add new images to the Projects section.
