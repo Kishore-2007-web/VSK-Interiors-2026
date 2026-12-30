@@ -1,0 +1,30 @@
+Website upgrade progress
+0%
+
+0 of 19 tasks completed
+
+1. Page-specific updates
+
+0/11 completed
+[ ] Make the stats/hero section dynamic.
+[ ] Update the Details section.
+[ ] Improve the Services section.
+[ ] Update About Materials and its details; improve the UI.
+[ ] Add new images to the Projects section.
+[ ] Use real and proper images in the Manufacturing section.
+[ ] Add more content to the Why Choose Us section.
+[ ] Improve the Reviews section.
+[ ] Add a widget to the Contact section.
+[ ] Keep the Footer as it is for now.
+[ ] Add WhatsApp messaging functionality/widget.
+2. Overall website improvements
+
+0/8 completed
+[ ] Improve website fonts and typography.
+[ ] Update the colour theme and colour patterns.
+[ ] Add additional animations throughout the website.
+[ ] Add background animations.
+[ ] Add more navigation options in the header.
+[ ] Add a custom feedback feature.
+[ ] Create an FAQ section.
+[ ] Add an Estimation feature.
