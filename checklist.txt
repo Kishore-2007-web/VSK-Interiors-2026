@@ -6,7 +6,7 @@ Website upgrade progress
 1. Page-specific updates
 
 0/11 completed
-[ ] Make the stats/hero section dynamic.
+[ ] Make the stats hero section into dynamic.
 [ ] Update the Details section.
 [ ] Improve the Services section.
 [ ] Update About Materials and its details; improve the UI.
