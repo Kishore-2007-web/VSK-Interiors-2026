@@ -27,6 +27,6 @@ Website upgrade progress
 [ ] Add additional animations throughout the website.
 [ ] Add background animations.
 [ ] Add more navigation options in the header.
-[ ] Add a custom feedback feature.
+[ ] Add a customer feedback feature.
 [ ] Create an FAQ section.
 [ ] Add an Estimation feature.
