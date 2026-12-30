@@ -13,7 +13,7 @@ Website upgrade progress
 [ ] Add new images to the Projects section.
 [ ] Use real and proper images in the Manufacturing section.
 [ ] Add more content to the Why Choose Us section.
-[ ] Improve the Reviews section.
+[ ] Reviews section( No need to change it).
 [ ] Add a widget to the Contact section.
 [ ] Keep the Footer as it is for now.
 [ ] Add WhatsApp messaging functionality/widget.
