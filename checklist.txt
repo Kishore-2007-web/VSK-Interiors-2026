@@ -16,7 +16,9 @@ Website upgrade progress
 [ ] Reviews section( No need to change it).
 [ ] Contact section need to be verified.
 [ ] Keep the Footer as it is for now.
-[ ] Add WhatsApp messaging functionality/widget.
+[ ] verify WhatsApp messaging .
+
+
 2. Overall website improvements
 
 0/8 completed
