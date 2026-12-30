@@ -750,4 +750,117 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  // --- Google Reviews Carousel ---
+  const reviewsCarousel = document.getElementById('reviews-carousel');
+  if (reviewsCarousel) {
+    const googleMapsUrl = 'https://maps.app.goo.gl/tFR2idLF5qcrRpMh6';
+    const googleReviews = [
+      {
+        name: 'Ram Thulasi',
+        initials: 'RT',
+        rating: 5,
+        text: 'I had a great experience with this interior company. The team understood my ideas and designed my space beautifully. The quality of work and finishing was excellent, and I would definitely recommend them.'
+      },
+      {
+        name: 'Man King',
+        initials: 'MK',
+        rating: 5,
+        text: 'The service provided by this interior company was very impressive. They listened to my requirements and gave useful suggestions for better design. The work was neat, and the space now looks amazing.'
+      },
+      {
+        name: 'Akash Kana',
+        initials: 'AK',
+        rating: 5,
+        text: 'I am very happy with their interior design. They understood our ideas and made our home look beautiful. Good service and friendly staff.'
+      },
+      {
+        name: 'Mohan Basker',
+        initials: 'MB',
+        rating: 5,
+        text: 'Very professional service from start to finish. They completed the work on time and maintained great quality. The staff were friendly and always ready to help. Totally satisfied 😊🏠'
+      },
+      {
+        name: 'Kishor Nithik',
+        initials: 'KN',
+        rating: 5,
+        text: 'Excellent workmanship and attention to detail. They kept me updated throughout the project and delivered exactly what they promised. I would definitely choose them again 🙌🛠️'
+      },
+      {
+        name: 'Karthik K',
+        initials: 'KK',
+        rating: 5,
+        text: 'Amazing experience with this interior company. They understood our requirements and delivered a beautiful design.'
+      },
+      {
+        name: 'Kiran Kiran',
+        initials: 'KK',
+        rating: 5,
+        text: 'great design and good approach to customer and supportable prices'
+      },
+      {
+        name: 'Doughlas Doughlas',
+        initials: 'DD',
+        rating: 4,
+        text: "It's good and quality and nice ✨"
+      },
+      {
+        name: 'Dinesh P',
+        initials: 'DP',
+        rating: 5,
+        text: 'Great experience with them'
+      },
+      {
+        name: 'Akash Prabhu',
+        initials: 'AP',
+        rating: 4,
+        text: 'Great designs!'
+      },
+      {
+        name: 'Madhurendhar',
+        initials: 'M',
+        rating: 5,
+        text: 'Best work and perfect finish'
+      }
+    ];
+
+    reviewsCarousel.innerHTML = googleReviews.map((review) => {
+      const stars = Array.from({ length: 5 }, (_, i) =>
+        `<span class="${i < review.rating ? 'text-amber-500' : 'text-gray-300'}">★</span>`
+      ).join('');
+      return `
+        <article class="flex-none w-[280px] sm:w-[300px] bg-white rounded-md p-6 shadow-sm border border-gray-100 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-11 h-11 rounded-full bg-[#f0ebe3] text-gray-800 font-semibold text-sm flex items-center justify-center flex-shrink-0">
+                ${review.initials}
+              </div>
+              <div class="min-w-0">
+                <h4 class="font-semibold text-gray-900 text-sm truncate">${review.name}</h4>
+                <div class="flex items-center gap-0.5 text-sm leading-none mt-1">${stars}</div>
+              </div>
+            </div>
+            <p class="text-gray-600 text-sm leading-relaxed line-clamp-4">${review.text}</p>
+          </div>
+          <a href="${googleMapsUrl}" target="_blank" rel="noopener noreferrer"
+            class="mt-4 text-xs font-medium text-gray-800 underline hover:text-amber-600 transition w-fit">
+            View more
+          </a>
+        </article>
+      `;
+    }).join('');
+
+    const reviewsPrev = document.getElementById('reviews-prev');
+    const reviewsNext = document.getElementById('reviews-next');
+    if (reviewsPrev) {
+      reviewsPrev.addEventListener('click', () => {
+        reviewsCarousel.scrollBy({ left: -320, behavior: 'smooth' });
+      });
+    }
+    if (reviewsNext) {
+      reviewsNext.addEventListener('click', () => {
+        reviewsCarousel.scrollBy({ left: 320, behavior: 'smooth' });
+      });
+    }
+  }
 });
