@@ -354,7 +354,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // --- Toast Notification Engine ---
-  window.showToast = function(message, type = 'success') {
+  window.showToast = function (message, type = 'success') {
     let container = document.querySelector('.toast-container');
     if (!container) {
       container = document.createElement('div');
@@ -364,10 +364,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const toast = document.createElement('div');
     toast.className = `toast ${type}`;
-    
+
     const icon = type === 'success' ? '✓' : type === 'error' ? '✕' : 'ℹ';
     toast.innerHTML = `<span class="font-bold text-lg">${icon}</span> <span>${message}</span>`;
-    
+
     container.appendChild(toast);
 
     setTimeout(() => {
@@ -413,7 +413,7 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
           </div>
         `;
-        
+
         card.addEventListener('click', () => openLightbox(item));
         portfolioCarousel.appendChild(card);
       });
@@ -463,7 +463,7 @@ document.addEventListener('DOMContentLoaded', () => {
     lightboxCategory.textContent = item.category;
     lightboxLocation.textContent = `📍 ${item.location} (${item.year})`;
     lightboxDesc.textContent = item.desc;
-    
+
     lightboxEnquireBtn.href = `https://wa.me/918838635463?text=Hi%20VSK%20Interiors%2C%20I'm%20interested%20in%20a%20design%20similar%20to%20"${encodeURIComponent(item.title)}"`;
 
     lightboxModal.classList.add('active');
@@ -603,7 +603,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Optional WhatsApp Notification Redirect Prompt
         const waText = `Hello VSK Interiors,%0A*Name:* ${encodeURIComponent(name)}%0A*Phone:* ${encodeURIComponent(phone)}%0A*Email:* ${encodeURIComponent(email)}%0A*Service:* ${encodeURIComponent(service)}%0A*Message:* ${encodeURIComponent(message)}`;
-        
+
         setTimeout(() => {
           if (confirm("Would you also like to open WhatsApp to send your enquiry directly?")) {
             window.open(`https://wa.me/918838635463?text=${waText}`, '_blank');
