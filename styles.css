@@ -553,43 +553,59 @@ body::-webkit-scrollbar,
   stroke: var(--color-muted-gold);
 }
 
-/* Combined Hover & Keyboard Focus States */
-.vsk-btn:hover,
+/* Combined Hover (Pointer Devices Only) & Keyboard Focus States */
+@media (hover: hover) and (pointer: fine) {
+  .vsk-btn:hover {
+    color: var(--color-charcoal) !important;
+    border-color: transparent !important;
+  }
+
+  .vsk-btn.vsk-btn--dark:hover {
+    color: var(--color-white) !important;
+  }
+
+  .vsk-btn:hover .vsk-btn__blob {
+    transform: translate3d(0, 0, 0) scale(1.7);
+    background-color: var(--color-white);
+  }
+
+  .vsk-btn.vsk-btn--dark:hover .vsk-btn__blob {
+    background-color: var(--color-deep-black);
+  }
+
+  .vsk-btn:hover .vsk-btn__rect {
+    stroke-dashoffset: 0;
+  }
+}
+
 .vsk-btn:focus-visible {
   color: var(--color-charcoal) !important;
   border-color: transparent !important;
-}
-
-.vsk-btn.vsk-btn--dark:hover,
-.vsk-btn.vsk-btn--dark:focus-visible {
-  color: var(--color-white) !important;
-}
-
-.vsk-btn:focus-visible {
   outline: 2px solid var(--color-warm-walnut);
   outline-offset: 3px;
 }
 
-.vsk-btn:hover .vsk-btn__blob,
+.vsk-btn.vsk-btn--dark:focus-visible {
+  color: var(--color-white) !important;
+}
+
 .vsk-btn:focus-visible .vsk-btn__blob {
   transform: translate3d(0, 0, 0) scale(1.7);
   background-color: var(--color-white);
 }
 
-.vsk-btn.vsk-btn--dark:hover .vsk-btn__blob,
 .vsk-btn.vsk-btn--dark:focus-visible .vsk-btn__blob {
   background-color: var(--color-deep-black);
 }
 
-.vsk-btn:hover .vsk-btn__rect,
 .vsk-btn:focus-visible .vsk-btn__rect {
   stroke-dashoffset: 0;
 }
 
 /* Pill Filter Tabs Variant */
 .vsk-btn--pill .vsk-btn__rect {
-  rx: 999px;
-  ry: 999px;
+  rx: 22px;
+  ry: 22px;
 }
 
 .vsk-btn--pill.vsk-btn--inactive {
@@ -602,13 +618,22 @@ body::-webkit-scrollbar,
   background-color: var(--color-warm-walnut);
 }
 
-.vsk-btn--pill.vsk-btn--inactive:hover,
+@media (hover: hover) and (pointer: fine) {
+  .vsk-btn--pill.vsk-btn--inactive:hover {
+    color: var(--color-white) !important;
+    border-color: transparent !important;
+  }
+
+  .vsk-btn--pill.vsk-btn--inactive:hover .vsk-btn__blob {
+    background-color: var(--color-warm-walnut-hover);
+  }
+}
+
 .vsk-btn--pill.vsk-btn--inactive:focus-visible {
   color: var(--color-white) !important;
   border-color: transparent !important;
 }
 
-.vsk-btn--pill.vsk-btn--inactive:hover .vsk-btn__blob,
 .vsk-btn--pill.vsk-btn--inactive:focus-visible .vsk-btn__blob {
   background-color: var(--color-warm-walnut-hover);
 }
@@ -623,13 +648,22 @@ body::-webkit-scrollbar,
   background-color: var(--color-warm-walnut);
 }
 
-.vsk-btn--pill.vsk-btn--dark.vsk-btn--inactive:hover,
+@media (hover: hover) and (pointer: fine) {
+  .vsk-btn--pill.vsk-btn--dark.vsk-btn--inactive:hover {
+    color: var(--color-white) !important;
+    border-color: transparent !important;
+  }
+
+  .vsk-btn--pill.vsk-btn--dark.vsk-btn--inactive:hover .vsk-btn__blob {
+    background-color: var(--color-warm-walnut-hover);
+  }
+}
+
 .vsk-btn--pill.vsk-btn--dark.vsk-btn--inactive:focus-visible {
   color: var(--color-white) !important;
   border-color: transparent !important;
 }
 
-.vsk-btn--pill.vsk-btn--dark.vsk-btn--inactive:hover .vsk-btn__blob,
 .vsk-btn--pill.vsk-btn--dark.vsk-btn--inactive:focus-visible .vsk-btn__blob {
   background-color: var(--color-warm-walnut-hover);
 }
@@ -683,45 +717,169 @@ body::-webkit-scrollbar,
    Why Choose VSK Interiors? Section Animations
    ========================================================================== */
 
-  #why-us-butterfly-canvas,
-  #materials-butterfly-canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 1;
-    opacity: 0.82;
+#why-us-butterfly-canvas,
+#materials-butterfly-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.82;
+}
+
+#why-us::before {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  background: radial-gradient(circle at 30% 40%,
+      rgba(197, 164, 126, 0.1) 0%,
+      rgba(161, 124, 90, 0.05) 35%,
+      transparent 65%);
+  pointer-events: none;
+  z-index: 0;
+  animation: whyUsAmbient 18s ease-in-out infinite alternate;
+}
+
+@keyframes whyUsAmbient {
+  0% {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+    opacity: 0.7;
   }
 
+  50% {
+    transform: translate3d(4%, 3%, 0) scale(1.06);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate3d(-2%, 4%, 0) scale(1.02);
+    opacity: 0.75;
+  }
+}
+
+#why-us.why-us-ready .why-us-heading,
+#why-us.why-us-ready .why-us-subtitle,
+#why-us.why-us-ready .why-us-feature,
+#why-us.why-us-ready .why-us-icon,
+#why-us.why-us-ready .why-us-feature-title,
+#why-us.why-us-ready .why-us-feature-desc {
+  opacity: 0;
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#why-us.why-us-ready .why-us-heading {
+  transform: translateY(20px);
+}
+
+#why-us.why-us-ready .why-us-subtitle {
+  transform: translateY(16px);
+  transition-delay: 140ms;
+}
+
+#why-us.why-us-ready .why-us-feature {
+  transform: translateY(22px);
+}
+
+#why-us.why-us-ready .why-us-icon {
+  transform: scale(0.84) rotate(-8deg);
+}
+
+#why-us.why-us-ready .why-us-feature-title,
+#why-us.why-us-ready .why-us-feature-desc {
+  transform: translateY(10px);
+}
+
+/* Staggered Feature Entrance Delays */
+#why-us.why-us-ready .why-us-feature:nth-child(1) {
+  transition-delay: 220ms;
+}
+
+#why-us.why-us-ready .why-us-feature:nth-child(1) .why-us-icon {
+  transition-delay: 240ms;
+}
+
+#why-us.why-us-ready .why-us-feature:nth-child(1) .why-us-feature-title {
+  transition-delay: 310ms;
+}
+
+#why-us.why-us-ready .why-us-feature:nth-child(1) .why-us-feature-desc {
+  transition-delay: 370ms;
+}
+
+#why-us.why-us-ready .why-us-feature:nth-child(2) {
+  transition-delay: 360ms;
+}
+
+#why-us.why-us-ready .why-us-feature:nth-child(2) .why-us-icon {
+  transition-delay: 380ms;
+}
+
+#why-us.why-us-ready .why-us-feature:nth-child(2) .why-us-feature-title {
+  transition-delay: 450ms;
+}
+
+#why-us.why-us-ready .why-us-feature:nth-child(2) .why-us-feature-desc {
+  transition-delay: 510ms;
+}
+
+#why-us.why-us-ready .why-us-feature:nth-child(3) {
+  transition-delay: 500ms;
+}
+
+#why-us.why-us-ready .why-us-feature:nth-child(3) .why-us-icon {
+  transition-delay: 520ms;
+}
+
+#why-us.why-us-ready .why-us-feature:nth-child(3) .why-us-feature-title {
+  transition-delay: 590ms;
+}
+
+#why-us.why-us-ready .why-us-feature:nth-child(3) .why-us-feature-desc {
+  transition-delay: 650ms;
+}
+
+/* Visible State */
+#why-us.why-us-visible .why-us-heading,
+#why-us.why-us-visible .why-us-subtitle,
+#why-us.why-us-visible .why-us-feature,
+#why-us.why-us-visible .why-us-icon,
+#why-us.why-us-visible .why-us-feature-title,
+#why-us.why-us-visible .why-us-feature-desc {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hover Interactions */
+#why-us .why-us-feature {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#why-us .why-us-icon {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#why-us.why-us-visible .why-us-feature:hover {
+  transform: translateY(-4px);
+}
+
+#why-us.why-us-visible .why-us-feature:hover .why-us-icon {
+  transform: scale(1.06);
+  box-shadow: 0 0 0 6px rgba(161, 124, 90, 0.2),
+    0 10px 24px rgba(161, 124, 90, 0.35);
+}
+
+#why-us-counter {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
   #why-us::before {
-    content: '';
-    position: absolute;
-    inset: -20%;
-    background: radial-gradient(circle at 30% 40%,
-        rgba(197, 164, 126, 0.1) 0%,
-        rgba(161, 124, 90, 0.05) 35%,
-        transparent 65%);
-    pointer-events: none;
-    z-index: 0;
-    animation: whyUsAmbient 18s ease-in-out infinite alternate;
-  }
-
-  @keyframes whyUsAmbient {
-    0% {
-      transform: translate3d(-4%, -2%, 0) scale(1);
-      opacity: 0.7;
-    }
-
-    50% {
-      transform: translate3d(4%, 3%, 0) scale(1.06);
-      opacity: 1;
-    }
-
-    100% {
-      transform: translate3d(-2%, 4%, 0) scale(1.02);
-      opacity: 0.75;
-    }
+    animation: none !important;
   }
 
   #why-us.why-us-ready .why-us-heading,
@@ -730,137 +888,13 @@ body::-webkit-scrollbar,
   #why-us.why-us-ready .why-us-icon,
   #why-us.why-us-ready .why-us-feature-title,
   #why-us.why-us-ready .why-us-feature-desc {
-    opacity: 0;
-    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  #why-us.why-us-ready .why-us-heading {
-    transform: translateY(20px);
-  }
-
-  #why-us.why-us-ready .why-us-subtitle {
-    transform: translateY(16px);
-    transition-delay: 140ms;
-  }
-
-  #why-us.why-us-ready .why-us-feature {
-    transform: translateY(22px);
-  }
-
-  #why-us.why-us-ready .why-us-icon {
-    transform: scale(0.84) rotate(-8deg);
-  }
-
-  #why-us.why-us-ready .why-us-feature-title,
-  #why-us.why-us-ready .why-us-feature-desc {
-    transform: translateY(10px);
-  }
-
-  /* Staggered Feature Entrance Delays */
-  #why-us.why-us-ready .why-us-feature:nth-child(1) {
-    transition-delay: 220ms;
-  }
-
-  #why-us.why-us-ready .why-us-feature:nth-child(1) .why-us-icon {
-    transition-delay: 240ms;
-  }
-
-  #why-us.why-us-ready .why-us-feature:nth-child(1) .why-us-feature-title {
-    transition-delay: 310ms;
-  }
-
-  #why-us.why-us-ready .why-us-feature:nth-child(1) .why-us-feature-desc {
-    transition-delay: 370ms;
-  }
-
-  #why-us.why-us-ready .why-us-feature:nth-child(2) {
-    transition-delay: 360ms;
-  }
-
-  #why-us.why-us-ready .why-us-feature:nth-child(2) .why-us-icon {
-    transition-delay: 380ms;
-  }
-
-  #why-us.why-us-ready .why-us-feature:nth-child(2) .why-us-feature-title {
-    transition-delay: 450ms;
-  }
-
-  #why-us.why-us-ready .why-us-feature:nth-child(2) .why-us-feature-desc {
-    transition-delay: 510ms;
-  }
-
-  #why-us.why-us-ready .why-us-feature:nth-child(3) {
-    transition-delay: 500ms;
-  }
-
-  #why-us.why-us-ready .why-us-feature:nth-child(3) .why-us-icon {
-    transition-delay: 520ms;
-  }
-
-  #why-us.why-us-ready .why-us-feature:nth-child(3) .why-us-feature-title {
-    transition-delay: 590ms;
-  }
-
-  #why-us.why-us-ready .why-us-feature:nth-child(3) .why-us-feature-desc {
-    transition-delay: 650ms;
-  }
-
-  /* Visible State */
-  #why-us.why-us-visible .why-us-heading,
-  #why-us.why-us-visible .why-us-subtitle,
-  #why-us.why-us-visible .why-us-feature,
-  #why-us.why-us-visible .why-us-icon,
-  #why-us.why-us-visible .why-us-feature-title,
-  #why-us.why-us-visible .why-us-feature-desc {
     opacity: 1;
     transform: none;
+    transition: none !important;
   }
 
-  /* Hover Interactions */
-  #why-us .why-us-feature {
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  #why-us .why-us-icon {
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 0.35s ease,
-      opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  #why-us.why-us-visible .why-us-feature:hover {
-    transform: translateY(-4px);
-  }
-
+  #why-us.why-us-visible .why-us-feature:hover,
   #why-us.why-us-visible .why-us-feature:hover .why-us-icon {
-    transform: scale(1.06);
-    box-shadow: 0 0 0 6px rgba(161, 124, 90, 0.2),
-      0 10px 24px rgba(161, 124, 90, 0.35);
+    transform: none;
   }
-
-  #why-us-counter {
-    font-variant-numeric: tabular-nums;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    #why-us::before {
-      animation: none !important;
-    }
-
-    #why-us.why-us-ready .why-us-heading,
-    #why-us.why-us-ready .why-us-subtitle,
-    #why-us.why-us-ready .why-us-feature,
-    #why-us.why-us-ready .why-us-icon,
-    #why-us.why-us-ready .why-us-feature-title,
-    #why-us.why-us-ready .why-us-feature-desc {
-      opacity: 1;
-      transform: none;
-      transition: none !important;
-    }
-
-    #why-us.why-us-visible .why-us-feature:hover,
-    #why-us.why-us-visible .why-us-feature:hover .why-us-icon {
-      transform: none;
-    }
-  }
+}
