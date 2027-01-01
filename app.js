@@ -435,11 +435,11 @@ document.addEventListener('DOMContentLoaded', () => {
     filterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         filterBtns.forEach(b => {
-          b.classList.remove('bg-walnut', 'text-white');
-          b.classList.add('bg-ivory', 'text-charcoal', 'border', 'border-sand-beige', 'hover:text-walnut');
+          b.classList.add('vsk-btn--inactive');
+          b.classList.remove('shadow');
         });
-        btn.classList.remove('bg-ivory', 'text-charcoal', 'border', 'border-sand-beige', 'hover:text-walnut');
-        btn.classList.add('bg-walnut', 'text-white');
+        btn.classList.remove('vsk-btn--inactive');
+        btn.classList.add('shadow');
         renderPortfolio(btn.getAttribute('data-filter'));
       });
     });
@@ -681,12 +681,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const category = btn.getAttribute('data-mat-category');
 
         materialTabBtns.forEach(b => {
-          b.classList.remove('bg-walnut', 'text-white', 'shadow-lg');
-          b.classList.add('bg-dark-stone', 'text-sand-beige', 'border', 'border-sand-beige/25');
+          b.classList.add('vsk-btn--inactive');
+          b.classList.remove('active', 'shadow-lg');
         });
 
-        btn.classList.remove('bg-dark-stone', 'text-sand-beige', 'border', 'border-sand-beige/25');
-        btn.classList.add('bg-walnut', 'text-white', 'shadow-lg');
+        btn.classList.remove('vsk-btn--inactive');
+        btn.classList.add('active', 'shadow-lg');
 
         materialCards.forEach(card => {
           const cardCat = card.getAttribute('data-category');
