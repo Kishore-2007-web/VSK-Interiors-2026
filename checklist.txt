@@ -6,17 +6,17 @@ Website upgrade progress
 1. Page-specific updates
 
 0/11 completed
-[ ] Make the stats hero section into dynamic.
-[ ] Details section( No need to change it).
-[ ] Services section( No need to change it for now).
+[done] Make the stats hero section into dynamic.
+[done] Details section( No need to change it).
+[done] Services section( No need to change it for now).
 [ ] Update About Materials and its details and improve the UI.
 [ ] Add new images to the Projects section.
 [ ] Use real and proper images in the Manufacturing section.
 [ ] Add more content to the Why Choose Us section.
 [ ] Reviews section( No need to change it).
 [ ] Contact section need to be verified.
-[ ] Keep the Footer as it is for now.
-[ ] verify WhatsApp messaging .
+[done] Keep the Footer as it is for now.
+[done] verify WhatsApp messaging .
 
 
 2. Overall website improvements
