@@ -968,6 +968,96 @@ document.addEventListener('DOMContentLoaded', () => {
   initButterflyBackground('why-us', 'why-us-butterfly-canvas', { desktopCount: 33, mobileCount: 20, yRange: 3.2 });
   initButterflyBackground('materials', 'materials-butterfly-canvas', { desktopCount: 22, mobileCount: 12, yRange: 4.2 });
 
+  // --- Accessible FAQ Accordion & Scroll Reveal ---
+  const faqSection = document.getElementById('faq');
+  const faqTriggers = Array.from(document.querySelectorAll('.faq-trigger'));
+
+  if (faqSection && faqTriggers.length > 0) {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const closePanel = (trigger) => {
+      const panelId = trigger.getAttribute('aria-controls');
+      const panel = document.getElementById(panelId);
+      const item = trigger.closest('.faq-item');
+      trigger.setAttribute('aria-expanded', 'false');
+      if (item) item.classList.remove('is-open');
+      if (!panel) return;
+
+      panel.setAttribute('data-open', 'false');
+      if (prefersReducedMotion) {
+        panel.hidden = true;
+        return;
+      }
+
+      const onEnd = (e) => {
+        if (e.propertyName === 'grid-template-rows' && panel.getAttribute('data-open') === 'false') {
+          panel.hidden = true;
+          panel.removeEventListener('transitionend', onEnd);
+        }
+      };
+      panel.addEventListener('transitionend', onEnd);
+    };
+
+    const openPanel = (trigger) => {
+      const panelId = trigger.getAttribute('aria-controls');
+      const panel = document.getElementById(panelId);
+      const item = trigger.closest('.faq-item');
+      trigger.setAttribute('aria-expanded', 'true');
+      if (item) item.classList.add('is-open');
+      if (!panel) return;
+
+      panel.hidden = false;
+      requestAnimationFrame(() => {
+        panel.setAttribute('data-open', 'true');
+      });
+    };
+
+    faqTriggers.forEach((trigger, index) => {
+      trigger.addEventListener('click', () => {
+        const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+        faqTriggers.forEach(other => {
+          if (other !== trigger && other.getAttribute('aria-expanded') === 'true') {
+            closePanel(other);
+          }
+        });
+        if (isExpanded) {
+          closePanel(trigger);
+        } else {
+          openPanel(trigger);
+        }
+      });
+
+      // Keyboard navigation (ArrowDown, ArrowUp, Home, End)
+      trigger.addEventListener('keydown', (e) => {
+        let nextIndex = null;
+        if (e.key === 'ArrowDown') nextIndex = (index + 1) % faqTriggers.length;
+        else if (e.key === 'ArrowUp') nextIndex = (index - 1 + faqTriggers.length) % faqTriggers.length;
+        else if (e.key === 'Home') nextIndex = 0;
+        else if (e.key === 'End') nextIndex = faqTriggers.length - 1;
+
+        if (nextIndex !== null) {
+          e.preventDefault();
+          faqTriggers[nextIndex].focus();
+        }
+      });
+    });
+
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      faqSection.classList.add('faq-visible');
+    } else {
+      faqSection.classList.add('faq-ready');
+      const faqObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            faqSection.classList.add('faq-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      faqObserver.observe(faqSection);
+    }
+  }
+
   // --- Material & Finish Explorer Guide Tab Filter & Modal ---
   const materialTabBtns = document.querySelectorAll('.material-tab-btn');
   const materialCards = document.querySelectorAll('.material-card');
