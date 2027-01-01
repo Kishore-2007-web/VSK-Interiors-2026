@@ -406,7 +406,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <span class="inline-block px-3 py-1 bg-walnut/85 backdrop-blur-md text-ivory text-xs font-semibold rounded-full mb-2">${item.category} • ${item.year}</span>
                 <p class="font-bold text-xl heading-font group-hover:text-muted-gold transition">${item.title}</p>
                 <p class="text-soft-grey text-xs mt-1 flex justify-between items-center">
-                  <span>📍 ${item.location}</span>
+                  <span>${item.location}</span>
                   <span class="text-muted-gold font-semibold">View Details →</span>
                 </p>
               </div>
@@ -461,7 +461,7 @@ document.addEventListener('DOMContentLoaded', () => {
     lightboxImage.onerror = () => { lightboxImage.src = item.fallback; };
     lightboxTitle.textContent = item.title;
     lightboxCategory.textContent = item.category;
-    lightboxLocation.textContent = `📍 ${item.location} (${item.year})`;
+    lightboxLocation.textContent = `${item.location} (${item.year})`;
     lightboxDesc.textContent = item.desc;
 
     lightboxEnquireBtn.href = `https://wa.me/918838635463?text=Hi%20VSK%20Interiors%2C%20I'm%20interested%20in%20a%20design%20similar%20to%20"${encodeURIComponent(item.title)}"`;
@@ -778,13 +778,13 @@ document.addEventListener('DOMContentLoaded', () => {
         name: 'Mohan Basker',
         initials: 'MB',
         rating: 5,
-        text: 'Very professional service from start to finish. They completed the work on time and maintained great quality. The staff were friendly and always ready to help. Totally satisfied 😊🏠'
+        text: 'Very professional service from start to finish. They completed the work on time and maintained great quality. The staff were friendly and always ready to help. Totally satisfied'
       },
       {
         name: 'Kishor Nithik',
         initials: 'KN',
         rating: 5,
-        text: 'Excellent workmanship and attention to detail. They kept me updated throughout the project and delivered exactly what they promised. I would definitely choose them again 🙌🛠️'
+        text: 'Excellent workmanship and attention to detail. They kept me updated throughout the project and delivered exactly what they promised. I would definitely choose them again'
       },
       {
         name: 'Karthik K',
@@ -802,7 +802,7 @@ document.addEventListener('DOMContentLoaded', () => {
         name: 'Doughlas Doughlas',
         initials: 'DD',
         rating: 4,
-        text: "It's good and quality and nice ✨"
+        text: "It's good and quality and nice"
       },
       {
         name: 'Dinesh P',
@@ -826,7 +826,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     reviewsCarousel.innerHTML = googleReviews.map((review) => {
       const stars = Array.from({ length: 5 }, (_, i) =>
-          `<span class="${i < review.rating ? 'text-walnut' : 'text-sand-beige'}">★</span>`
+        `<span class="${i < review.rating ? 'text-walnut' : 'text-sand-beige'}">★</span>`
       ).join('');
       return `
         <article class="flex-none w-[280px] sm:w-[300px] bg-white rounded-md p-6 shadow-sm border border-sand-beige/60 flex flex-col justify-between">
