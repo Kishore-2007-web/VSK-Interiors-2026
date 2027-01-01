@@ -727,405 +727,407 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // --- Why Choose VSK Interiors 3D Floating Butterfly Background (Three.js) ---
-  (() => {
-    const section = document.getElementById('why-us');
-    const canvas = document.getElementById('why-us-butterfly-canvas');
-    if (!section || !canvas || typeof THREE === 'undefined') return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // --- Reusable 3D Floating Butterfly Background (Three.js) ---
+    function initButterflyBackground(sectionId, canvasId, { desktopCount = 33, mobileCount = 20, yRange = 3.2 } = {}) {
+      const section = document.getElementById(sectionId);
+      const canvas = document.getElementById(canvasId);
+      if (!section || !canvas || typeof THREE === 'undefined') return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    let renderer;
-    try {
-      renderer = new THREE.WebGLRenderer({
-        canvas,
-        alpha: true,
-        antialias: true,
-        powerPreference: 'low-power'
-      });
-    } catch (e) {
-      return;
-    }
-
-    const isMobile = window.innerWidth < 768;
-    const butterflyCount = isMobile ? 20 : 33;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
-    renderer.setClearColor(0x000000, 0);
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 50);
-    camera.position.set(0, 0, 9);
-
-    // Warm Walnut & Muted Gold Lighting
-    const ambientLight = new THREE.AmbientLight(0xF3EFE7, 0.75);
-    scene.add(ambientLight);
-
-    const keyLight = new THREE.DirectionalLight(0xC5A47E, 1.15);
-    keyLight.position.set(4, 6, 5);
-    scene.add(keyLight);
-
-    const fillLight = new THREE.PointLight(0xA17C5A, 0.95, 18);
-    fillLight.position.set(-4, -2, 4);
-    scene.add(fillLight);
-
-    // Stylized Lightweight Wing Geometry (Right wing in XZ plane, mirrored for left)
-    const wingShape = new THREE.Shape();
-    wingShape.moveTo(0, 0.12);
-    wingShape.bezierCurveTo(0.18, 0.28, 0.36, 0.24, 0.34, 0.04);
-    wingShape.bezierCurveTo(0.32, -0.04, 0.22, -0.06, 0.14, -0.05);
-    wingShape.bezierCurveTo(0.24, -0.1, 0.26, -0.24, 0.14, -0.28);
-    wingShape.bezierCurveTo(0.06, -0.3, 0.02, -0.2, 0, -0.1);
-    wingShape.closePath();
-
-    const wingGeo = new THREE.ShapeGeometry(wingShape, 6);
-    wingGeo.rotateX(-Math.PI / 2);
-
-    const bodyGeo = new THREE.CylinderGeometry(0.014, 0.009, 0.24, 6);
-    bodyGeo.rotateX(Math.PI / 2);
-
-    const walnutMat = new THREE.MeshStandardMaterial({
-      color: 0xA17C5A,
-      emissive: 0x3A281A,
-      emissiveIntensity: 0.25,
-      roughness: 0.45,
-      metalness: 0.35,
-      transparent: true,
-      opacity: 0.74,
-      side: THREE.DoubleSide
-    });
-
-    const goldMat = new THREE.MeshStandardMaterial({
-      color: 0xC5A47E,
-      emissive: 0x4A3721,
-      emissiveIntensity: 0.25,
-      roughness: 0.38,
-      metalness: 0.45,
-      transparent: true,
-      opacity: 0.72,
-      side: THREE.DoubleSide
-    });
-
-    const bodyMat = new THREE.MeshStandardMaterial({
-      color: 0x35332F,
-      roughness: 0.6,
-      metalness: 0.2,
-      transparent: true,
-      opacity: 0.85
-    });
-
-    const butterflies = [];
-    for (let i = 0; i < butterflyCount; i++) {
-      const root = new THREE.Group();
-      const wingMat = i % 2 === 0 ? goldMat : walnutMat;
-
-      const body = new THREE.Mesh(bodyGeo, bodyMat);
-      root.add(body);
-
-      const rightPivot = new THREE.Group();
-      const rightWing = new THREE.Mesh(wingGeo, wingMat);
-      rightPivot.add(rightWing);
-      root.add(rightPivot);
-
-      const leftPivot = new THREE.Group();
-      const leftWing = new THREE.Mesh(wingGeo, wingMat);
-      leftWing.scale.x = -1;
-      leftPivot.add(leftWing);
-      root.add(leftPivot);
-
-      const scale = 0.65 + Math.random() * 0.55;
-      root.scale.setScalar(scale);
-
-      const xRange = isMobile ? 4.2 : 7.5;
-      const yRange = 3.2;
-      root.position.set(
-        (Math.random() - 0.5) * xRange * 2,
-        (Math.random() - 0.5) * yRange * 2,
-        (Math.random() - 0.5) * 3.5 - 0.5
-      );
-
-      scene.add(root);
-      butterflies.push({
-        root,
-        leftPivot,
-        rightPivot,
-        baseY: root.position.y,
-        phase: Math.random() * Math.PI * 2,
-        flapSpeed: 4.5 + Math.random() * 2.4,
-        vx: (Math.random() * 0.22 + 0.12) * (Math.random() < 0.5 ? 1 : -1),
-        bobSpeed: 0.6 + Math.random() * 0.6,
-        bobAmp: 0.22 + Math.random() * 0.28,
-        xLimit: xRange + 1.2
-      });
-    }
-
-    const updateSize = () => {
-      const width = section.clientWidth || 1;
-      const height = section.clientHeight || 1;
-      camera.aspect = width / height;
-      camera.updateProjectionMatrix();
-      renderer.setSize(width, height, false);
-    };
-    updateSize();
-
-    let resizeObserver = null;
-    if ('ResizeObserver' in window) {
-      resizeObserver = new ResizeObserver(updateSize);
-      resizeObserver.observe(section);
-    } else {
-      window.addEventListener('resize', updateSize);
-    }
-
-    let rafId = null;
-    let isInViewport = false;
-    let lastTime = performance.now();
-
-    const renderFrame = (now) => {
-      if (!isInViewport || document.hidden) {
-        rafId = null;
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({
+          canvas,
+          alpha: true,
+          antialias: true,
+          powerPreference: 'low-power'
+        });
+      } catch (e) {
         return;
       }
 
-      const dt = Math.min((now - lastTime) / 1000, 0.05);
-      lastTime = now;
-      const t = now * 0.001;
+      const isMobile = window.innerWidth < 768;
+      const butterflyCount = isMobile ? mobileCount : desktopCount;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
+      renderer.setClearColor(0x000000, 0);
 
-      for (let i = 0; i < butterflies.length; i++) {
-        const b = butterflies[i];
-        const flap = Math.sin(t * b.flapSpeed + b.phase) * 0.68 + 0.15;
-        b.rightPivot.rotation.z = flap;
-        b.leftPivot.rotation.z = -flap;
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 50);
+      camera.position.set(0, 0, 9);
 
-        b.root.position.x += b.vx * dt;
-        b.root.position.y = b.baseY + Math.sin(t * b.bobSpeed + b.phase) * b.bobAmp;
+      // Warm Walnut & Muted Gold Lighting
+      const ambientLight = new THREE.AmbientLight(0xF3EFE7, 0.75);
+      scene.add(ambientLight);
 
-        // Gentle heading aligned with horizontal drift
-        const targetYaw = b.vx > 0 ? Math.PI * 0.35 : -Math.PI * 0.35;
-        b.root.rotation.y = targetYaw + Math.sin(t * 0.5 + b.phase) * 0.18;
-        b.root.rotation.x = 0.25 + Math.cos(t * b.bobSpeed + b.phase) * 0.08;
+      const keyLight = new THREE.DirectionalLight(0xC5A47E, 1.15);
+      keyLight.position.set(4, 6, 5);
+      scene.add(keyLight);
 
-        if (b.root.position.x > b.xLimit) b.root.position.x = -b.xLimit;
-        if (b.root.position.x < -b.xLimit) b.root.position.x = b.xLimit;
+      const fillLight = new THREE.PointLight(0xA17C5A, 0.95, 18);
+      fillLight.position.set(-4, -2, 4);
+      scene.add(fillLight);
+
+      // Stylized Lightweight Wing Geometry (Right wing in XZ plane, mirrored for left)
+      const wingShape = new THREE.Shape();
+      wingShape.moveTo(0, 0.12);
+      wingShape.bezierCurveTo(0.18, 0.28, 0.36, 0.24, 0.34, 0.04);
+      wingShape.bezierCurveTo(0.32, -0.04, 0.22, -0.06, 0.14, -0.05);
+      wingShape.bezierCurveTo(0.24, -0.1, 0.26, -0.24, 0.14, -0.28);
+      wingShape.bezierCurveTo(0.06, -0.3, 0.02, -0.2, 0, -0.1);
+      wingShape.closePath();
+
+      const wingGeo = new THREE.ShapeGeometry(wingShape, 6);
+      wingGeo.rotateX(-Math.PI / 2);
+
+      const bodyGeo = new THREE.CylinderGeometry(0.014, 0.009, 0.24, 6);
+      bodyGeo.rotateX(Math.PI / 2);
+
+      const walnutMat = new THREE.MeshStandardMaterial({
+        color: 0xA17C5A,
+        emissive: 0x3A281A,
+        emissiveIntensity: 0.25,
+        roughness: 0.45,
+        metalness: 0.35,
+        transparent: true,
+        opacity: 0.74,
+        side: THREE.DoubleSide
+      });
+
+      const goldMat = new THREE.MeshStandardMaterial({
+        color: 0xC5A47E,
+        emissive: 0x4A3721,
+        emissiveIntensity: 0.25,
+        roughness: 0.38,
+        metalness: 0.45,
+        transparent: true,
+        opacity: 0.72,
+        side: THREE.DoubleSide
+      });
+
+      const bodyMat = new THREE.MeshStandardMaterial({
+        color: 0x35332F,
+        roughness: 0.6,
+        metalness: 0.2,
+        transparent: true,
+        opacity: 0.85
+      });
+
+      const butterflies = [];
+      for (let i = 0; i < butterflyCount; i++) {
+        const root = new THREE.Group();
+        const wingMat = i % 2 === 0 ? goldMat : walnutMat;
+
+        const body = new THREE.Mesh(bodyGeo, bodyMat);
+        root.add(body);
+
+        const rightPivot = new THREE.Group();
+        const rightWing = new THREE.Mesh(wingGeo, wingMat);
+        rightPivot.add(rightWing);
+        root.add(rightPivot);
+
+        const leftPivot = new THREE.Group();
+        const leftWing = new THREE.Mesh(wingGeo, wingMat);
+        leftWing.scale.x = -1;
+        leftPivot.add(leftWing);
+        root.add(leftPivot);
+
+        const scale = 0.65 + Math.random() * 0.55;
+        root.scale.setScalar(scale);
+
+        const xRange = isMobile ? 4.2 : 7.5;
+        root.position.set(
+          (Math.random() - 0.5) * xRange * 2,
+          (Math.random() - 0.5) * yRange * 2,
+          (Math.random() - 0.5) * 3.5 - 0.5
+        );
+
+        scene.add(root);
+        butterflies.push({
+          root,
+          leftPivot,
+          rightPivot,
+          baseY: root.position.y,
+          phase: Math.random() * Math.PI * 2,
+          flapSpeed: 4.5 + Math.random() * 2.4,
+          vx: (Math.random() * 0.22 + 0.12) * (Math.random() < 0.5 ? 1 : -1),
+          bobSpeed: 0.6 + Math.random() * 0.6,
+          bobAmp: 0.22 + Math.random() * 0.28,
+          xLimit: xRange + 1.2
+        });
       }
 
-      renderer.render(scene, camera);
-      rafId = requestAnimationFrame(renderFrame);
-    };
+      const updateSize = () => {
+        const width = section.clientWidth || 1;
+        const height = section.clientHeight || 1;
+        camera.aspect = width / height;
+        camera.updateProjectionMatrix();
+        renderer.setSize(width, height, false);
+      };
+      updateSize();
 
-    const startLoop = () => {
-      if (rafId !== null || document.hidden) return;
-      lastTime = performance.now();
-      rafId = requestAnimationFrame(renderFrame);
-    };
-
-    const stopLoop = () => {
-      if (rafId !== null) {
-        cancelAnimationFrame(rafId);
-        rafId = null;
+      let resizeObserver = null;
+      if ('ResizeObserver' in window) {
+        resizeObserver = new ResizeObserver(updateSize);
+        resizeObserver.observe(section);
+      } else {
+        window.addEventListener('resize', updateSize);
       }
-    };
 
-    const handleVisibilityChange = () => {
-      if (document.hidden) {
-        stopLoop();
-      } else if (isInViewport) {
+      let rafId = null;
+      let isInViewport = false;
+      let lastTime = performance.now();
+
+      const renderFrame = (now) => {
+        if (!isInViewport || document.hidden) {
+          rafId = null;
+          return;
+        }
+
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+        const t = now * 0.001;
+
+        for (let i = 0; i < butterflies.length; i++) {
+          const b = butterflies[i];
+          const flap = Math.sin(t * b.flapSpeed + b.phase) * 0.68 + 0.15;
+          b.rightPivot.rotation.z = flap;
+          b.leftPivot.rotation.z = -flap;
+
+          b.root.position.x += b.vx * dt;
+          b.root.position.y = b.baseY + Math.sin(t * b.bobSpeed + b.phase) * b.bobAmp;
+
+          // Gentle heading aligned with horizontal drift
+          const targetYaw = b.vx > 0 ? Math.PI * 0.35 : -Math.PI * 0.35;
+          b.root.rotation.y = targetYaw + Math.sin(t * 0.5 + b.phase) * 0.18;
+          b.root.rotation.x = 0.25 + Math.cos(t * b.bobSpeed + b.phase) * 0.08;
+
+          if (b.root.position.x > b.xLimit) b.root.position.x = -b.xLimit;
+          if (b.root.position.x < -b.xLimit) b.root.position.x = b.xLimit;
+        }
+
+        renderer.render(scene, camera);
+        rafId = requestAnimationFrame(renderFrame);
+      };
+
+      const startLoop = () => {
+        if (rafId !== null || document.hidden) return;
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(renderFrame);
+      };
+
+      const stopLoop = () => {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      };
+
+      const handleVisibilityChange = () => {
+        if (document.hidden) {
+          stopLoop();
+        } else if (isInViewport) {
+          startLoop();
+        }
+      };
+      document.addEventListener('visibilitychange', handleVisibilityChange);
+
+      let vpObserver = null;
+      if ('IntersectionObserver' in window) {
+        vpObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            isInViewport = entry.isIntersecting;
+            if (isInViewport) {
+              startLoop();
+            } else {
+              stopLoop();
+            }
+          });
+        }, { threshold: 0.02 });
+        vpObserver.observe(section);
+      } else {
+        isInViewport = true;
         startLoop();
       }
-    };
-    document.addEventListener('visibilitychange', handleVisibilityChange);
 
-    let vpObserver = null;
-    if ('IntersectionObserver' in window) {
-      vpObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          isInViewport = entry.isIntersecting;
-          if (isInViewport) {
-            startLoop();
-          } else {
-            stopLoop();
-          }
-        });
-      }, { threshold: 0.02 });
-      vpObserver.observe(section);
-    } else {
-      isInViewport = true;
-      startLoop();
-    }
+      const cleanup = () => {
+        stopLoop();
+        if (vpObserver) vpObserver.disconnect();
+        if (resizeObserver) resizeObserver.disconnect();
+        else window.removeEventListener('resize', updateSize);
+        document.removeEventListener('visibilitychange', handleVisibilityChange);
+        wingGeo.dispose();
+        bodyGeo.dispose();
+        walnutMat.dispose();
+        goldMat.dispose();
+        bodyMat.dispose();
+        renderer.dispose();
+      };
+      window.addEventListener('pagehide', cleanup, { once: true });
+}
 
-    const cleanup = () => {
-      stopLoop();
-      if (vpObserver) vpObserver.disconnect();
-      if (resizeObserver) resizeObserver.disconnect();
-      else window.removeEventListener('resize', updateSize);
-      document.removeEventListener('visibilitychange', handleVisibilityChange);
-      wingGeo.dispose();
-      bodyGeo.dispose();
-      walnutMat.dispose();
-      goldMat.dispose();
-      bodyMat.dispose();
-      renderer.dispose();
-    };
-    window.addEventListener('pagehide', cleanup, { once: true });
-  })();
+  initButterflyBackground('why-us', 'why-us-butterfly-canvas', { desktopCount: 33, mobileCount: 20, yRange: 3.2 });
+initButterflyBackground('materials', 'materials-butterfly-canvas', { desktopCount: 22, mobileCount: 12, yRange: 4.2 });
 
-  // --- Material & Finish Explorer Guide Tab Filter & Modal ---
-  const materialTabBtns = document.querySelectorAll('.material-tab-btn');
-  const materialCards = document.querySelectorAll('.material-card');
+// --- Material & Finish Explorer Guide Tab Filter & Modal ---
+const materialTabBtns = document.querySelectorAll('.material-tab-btn');
+const materialCards = document.querySelectorAll('.material-card');
 
-  if (materialTabBtns.length > 0 && materialCards.length > 0) {
-    materialTabBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const category = btn.getAttribute('data-mat-category');
+if (materialTabBtns.length > 0 && materialCards.length > 0) {
+  materialTabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const category = btn.getAttribute('data-mat-category');
 
-        materialTabBtns.forEach(b => {
-          b.classList.add('vsk-btn--inactive');
-          b.classList.remove('active', 'shadow-lg');
-        });
+      materialTabBtns.forEach(b => {
+        b.classList.add('vsk-btn--inactive');
+        b.classList.remove('active', 'shadow-lg');
+      });
 
-        btn.classList.remove('vsk-btn--inactive');
-        btn.classList.add('active', 'shadow-lg');
+      btn.classList.remove('vsk-btn--inactive');
+      btn.classList.add('active', 'shadow-lg');
 
-        materialCards.forEach(card => {
-          const cardCat = card.getAttribute('data-category');
-          if (category === 'all' || cardCat === category) {
-            card.style.display = 'flex';
-          } else {
-            card.style.display = 'none';
-          }
-        });
+      materialCards.forEach(card => {
+        const cardCat = card.getAttribute('data-category');
+        if (category === 'all' || cardCat === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
       });
     });
-  }
+  });
+}
 
-  // Material Spec Modal Logic
-  const matDetailBtns = document.querySelectorAll('.mat-detail-btn');
-  const matSpecModal = document.getElementById('mat-spec-modal');
-  const matSpecTitle = document.getElementById('mat-spec-title');
-  const matSpecDesc = document.getElementById('mat-spec-desc');
-  const matSpecList = document.getElementById('mat-spec-list');
-  const matSpecClose = document.getElementById('mat-spec-close');
-  const matSpecWaBtn = document.getElementById('mat-spec-wa-btn');
+// Material Spec Modal Logic
+const matDetailBtns = document.querySelectorAll('.mat-detail-btn');
+const matSpecModal = document.getElementById('mat-spec-modal');
+const matSpecTitle = document.getElementById('mat-spec-title');
+const matSpecDesc = document.getElementById('mat-spec-desc');
+const matSpecList = document.getElementById('mat-spec-list');
+const matSpecClose = document.getElementById('mat-spec-close');
+const matSpecWaBtn = document.getElementById('mat-spec-wa-btn');
 
-  matDetailBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const title = btn.getAttribute('data-title');
-      const desc = btn.getAttribute('data-desc');
-      const specsRaw = btn.getAttribute('data-specs') || '';
+matDetailBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const title = btn.getAttribute('data-title');
+    const desc = btn.getAttribute('data-desc');
+    const specsRaw = btn.getAttribute('data-specs') || '';
 
-      if (!matSpecModal) return;
+    if (!matSpecModal) return;
 
-      matSpecTitle.textContent = title;
-      matSpecDesc.textContent = desc;
+    matSpecTitle.textContent = title;
+    matSpecDesc.textContent = desc;
 
-      const specs = specsRaw.split('|').filter(s => s.trim() !== '');
-      matSpecList.innerHTML = specs.map(s => `
+    const specs = specsRaw.split('|').filter(s => s.trim() !== '');
+    matSpecList.innerHTML = specs.map(s => `
         <li class="flex items-start gap-2 bg-dark-stone p-2.5 rounded-lg border border-sand-beige/20">
           <span class="text-muted-gold font-bold">✓</span>
           <span class="text-soft-grey">${s.trim()}</span>
         </li>
       `).join('');
 
-      if (matSpecWaBtn) {
-        matSpecWaBtn.href = `https://wa.me/918838635463?text=Hi%20VSK%20Interiors%2C%20I'm%20interested%20in%20learning%20more%20about%20your%20${encodeURIComponent(title)}%20specifications.`;
-      }
+    if (matSpecWaBtn) {
+      matSpecWaBtn.href = `https://wa.me/918838635463?text=Hi%20VSK%20Interiors%2C%20I'm%20interested%20in%20learning%20more%20about%20your%20${encodeURIComponent(title)}%20specifications.`;
+    }
 
-      matSpecModal.classList.add('active');
-      document.body.style.overflow = 'hidden';
-    });
+    matSpecModal.classList.add('active');
+    document.body.style.overflow = 'hidden';
   });
+});
 
-  if (matSpecClose) {
-    matSpecClose.addEventListener('click', () => {
-      if (matSpecModal) matSpecModal.classList.remove('active');
+if (matSpecClose) {
+  matSpecClose.addEventListener('click', () => {
+    if (matSpecModal) matSpecModal.classList.remove('active');
+    document.body.style.overflow = '';
+  });
+}
+
+if (matSpecModal) {
+  matSpecModal.addEventListener('click', (e) => {
+    if (e.target === matSpecModal) {
+      matSpecModal.classList.remove('active');
       document.body.style.overflow = '';
-    });
-  }
+    }
+  });
+}
 
-  if (matSpecModal) {
-    matSpecModal.addEventListener('click', (e) => {
-      if (e.target === matSpecModal) {
-        matSpecModal.classList.remove('active');
-        document.body.style.overflow = '';
-      }
-    });
-  }
+// --- Google Reviews Carousel ---
+const reviewsCarousel = document.getElementById('reviews-carousel');
+if (reviewsCarousel) {
+  const googleMapsUrl = 'https://maps.app.goo.gl/tFR2idLF5qcrRpMh6';
+  const googleReviews = [
+    {
+      name: 'Ram Thulasi',
+      initials: 'RT',
+      rating: 5,
+      text: 'I had a great experience with this interior company. The team understood my ideas and designed my space beautifully. The quality of work and finishing was excellent, and I would definitely recommend them.'
+    },
+    {
+      name: 'Man King',
+      initials: 'MK',
+      rating: 5,
+      text: 'The service provided by this interior company was very impressive. They listened to my requirements and gave useful suggestions for better design. The work was neat, and the space now looks amazing.'
+    },
+    {
+      name: 'Akash Kana',
+      initials: 'AK',
+      rating: 5,
+      text: 'I am very happy with their interior design. They understood our ideas and made our home look beautiful. Good service and friendly staff.'
+    },
+    {
+      name: 'Mohan Basker',
+      initials: 'MB',
+      rating: 5,
+      text: 'Very professional service from start to finish. They completed the work on time and maintained great quality. The staff were friendly and always ready to help. Totally satisfied'
+    },
+    {
+      name: 'Kishor Nithik',
+      initials: 'KN',
+      rating: 5,
+      text: 'Excellent workmanship and attention to detail. They kept me updated throughout the project and delivered exactly what they promised. I would definitely choose them again'
+    },
+    {
+      name: 'Karthik K',
+      initials: 'KK',
+      rating: 5,
+      text: 'Amazing experience with this interior company. They understood our requirements and delivered a beautiful design.'
+    },
+    {
+      name: 'Kiran Kiran',
+      initials: 'KK',
+      rating: 5,
+      text: 'great design and good approach to customer and supportable prices'
+    },
+    {
+      name: 'Doughlas Doughlas',
+      initials: 'DD',
+      rating: 4,
+      text: "It's good and quality and nice"
+    },
+    {
+      name: 'Dinesh P',
+      initials: 'DP',
+      rating: 5,
+      text: 'Great experience with them'
+    },
+    {
+      name: 'Akash Prabhu',
+      initials: 'AP',
+      rating: 4,
+      text: 'Great designs!'
+    },
+    {
+      name: 'Madhurendhar',
+      initials: 'M',
+      rating: 5,
+      text: 'Best work and perfect finish'
+    }
+  ];
 
-  // --- Google Reviews Carousel ---
-  const reviewsCarousel = document.getElementById('reviews-carousel');
-  if (reviewsCarousel) {
-    const googleMapsUrl = 'https://maps.app.goo.gl/tFR2idLF5qcrRpMh6';
-    const googleReviews = [
-      {
-        name: 'Ram Thulasi',
-        initials: 'RT',
-        rating: 5,
-        text: 'I had a great experience with this interior company. The team understood my ideas and designed my space beautifully. The quality of work and finishing was excellent, and I would definitely recommend them.'
-      },
-      {
-        name: 'Man King',
-        initials: 'MK',
-        rating: 5,
-        text: 'The service provided by this interior company was very impressive. They listened to my requirements and gave useful suggestions for better design. The work was neat, and the space now looks amazing.'
-      },
-      {
-        name: 'Akash Kana',
-        initials: 'AK',
-        rating: 5,
-        text: 'I am very happy with their interior design. They understood our ideas and made our home look beautiful. Good service and friendly staff.'
-      },
-      {
-        name: 'Mohan Basker',
-        initials: 'MB',
-        rating: 5,
-        text: 'Very professional service from start to finish. They completed the work on time and maintained great quality. The staff were friendly and always ready to help. Totally satisfied'
-      },
-      {
-        name: 'Kishor Nithik',
-        initials: 'KN',
-        rating: 5,
-        text: 'Excellent workmanship and attention to detail. They kept me updated throughout the project and delivered exactly what they promised. I would definitely choose them again'
-      },
-      {
-        name: 'Karthik K',
-        initials: 'KK',
-        rating: 5,
-        text: 'Amazing experience with this interior company. They understood our requirements and delivered a beautiful design.'
-      },
-      {
-        name: 'Kiran Kiran',
-        initials: 'KK',
-        rating: 5,
-        text: 'great design and good approach to customer and supportable prices'
-      },
-      {
-        name: 'Doughlas Doughlas',
-        initials: 'DD',
-        rating: 4,
-        text: "It's good and quality and nice"
-      },
-      {
-        name: 'Dinesh P',
-        initials: 'DP',
-        rating: 5,
-        text: 'Great experience with them'
-      },
-      {
-        name: 'Akash Prabhu',
-        initials: 'AP',
-        rating: 4,
-        text: 'Great designs!'
-      },
-      {
-        name: 'Madhurendhar',
-        initials: 'M',
-        rating: 5,
-        text: 'Best work and perfect finish'
-      }
-    ];
-
-    reviewsCarousel.innerHTML = googleReviews.map((review) => {
-      const stars = Array.from({ length: 5 }, (_, i) =>
-        `<span class="${i < review.rating ? 'text-walnut' : 'text-sand-beige'}">★</span>`
-      ).join('');
-      return `
+  reviewsCarousel.innerHTML = googleReviews.map((review) => {
+    const stars = Array.from({ length: 5 }, (_, i) =>
+      `<span class="${i < review.rating ? 'text-walnut' : 'text-sand-beige'}">★</span>`
+    ).join('');
+    return `
         <article class="flex-none w-[280px] sm:w-[300px] bg-white rounded-md p-6 shadow-sm border border-sand-beige/60 flex flex-col justify-between">
           <div>
             <div class="flex items-center gap-3 mb-4">
@@ -1145,19 +1147,19 @@ document.addEventListener('DOMContentLoaded', () => {
           </a>
         </article>
       `;
-    }).join('');
+  }).join('');
 
-    const reviewsPrev = document.getElementById('reviews-prev');
-    const reviewsNext = document.getElementById('reviews-next');
-    if (reviewsPrev) {
-      reviewsPrev.addEventListener('click', () => {
-        reviewsCarousel.scrollBy({ left: -320, behavior: 'smooth' });
-      });
-    }
-    if (reviewsNext) {
-      reviewsNext.addEventListener('click', () => {
-        reviewsCarousel.scrollBy({ left: 320, behavior: 'smooth' });
-      });
-    }
+  const reviewsPrev = document.getElementById('reviews-prev');
+  const reviewsNext = document.getElementById('reviews-next');
+  if (reviewsPrev) {
+    reviewsPrev.addEventListener('click', () => {
+      reviewsCarousel.scrollBy({ left: -320, behavior: 'smooth' });
+    });
   }
+  if (reviewsNext) {
+    reviewsNext.addEventListener('click', () => {
+      reviewsCarousel.scrollBy({ left: 320, behavior: 'smooth' });
+    });
+  }
+}
 });
