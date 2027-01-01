@@ -747,7 +747,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const isMobile = window.innerWidth < 768;
-    const butterflyCount = isMobile ? 10 : 22;
+    const butterflyCount = isMobile ? 20 : 33;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
     renderer.setClearColor(0x000000, 0);
 
