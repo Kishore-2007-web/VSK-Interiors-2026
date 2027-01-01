@@ -727,6 +727,245 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // --- Why Choose VSK Interiors 3D Floating Butterfly Background (Three.js) ---
+  (() => {
+    const section = document.getElementById('why-us');
+    const canvas = document.getElementById('why-us-butterfly-canvas');
+    if (!section || !canvas || typeof THREE === 'undefined') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas,
+        alpha: true,
+        antialias: true,
+        powerPreference: 'low-power'
+      });
+    } catch (e) {
+      return;
+    }
+
+    const isMobile = window.innerWidth < 768;
+    const butterflyCount = isMobile ? 5 : 11;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
+    renderer.setClearColor(0x000000, 0);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 50);
+    camera.position.set(0, 0, 9);
+
+    // Warm Walnut & Muted Gold Lighting
+    const ambientLight = new THREE.AmbientLight(0xF3EFE7, 0.75);
+    scene.add(ambientLight);
+
+    const keyLight = new THREE.DirectionalLight(0xC5A47E, 1.15);
+    keyLight.position.set(4, 6, 5);
+    scene.add(keyLight);
+
+    const fillLight = new THREE.PointLight(0xA17C5A, 0.95, 18);
+    fillLight.position.set(-4, -2, 4);
+    scene.add(fillLight);
+
+    // Stylized Lightweight Wing Geometry (Right wing in XZ plane, mirrored for left)
+    const wingShape = new THREE.Shape();
+    wingShape.moveTo(0, 0.12);
+    wingShape.bezierCurveTo(0.18, 0.28, 0.36, 0.24, 0.34, 0.04);
+    wingShape.bezierCurveTo(0.32, -0.04, 0.22, -0.06, 0.14, -0.05);
+    wingShape.bezierCurveTo(0.24, -0.1, 0.26, -0.24, 0.14, -0.28);
+    wingShape.bezierCurveTo(0.06, -0.3, 0.02, -0.2, 0, -0.1);
+    wingShape.closePath();
+
+    const wingGeo = new THREE.ShapeGeometry(wingShape, 6);
+    wingGeo.rotateX(-Math.PI / 2);
+
+    const bodyGeo = new THREE.CylinderGeometry(0.014, 0.009, 0.24, 6);
+    bodyGeo.rotateX(Math.PI / 2);
+
+    const walnutMat = new THREE.MeshStandardMaterial({
+      color: 0xA17C5A,
+      emissive: 0x3A281A,
+      emissiveIntensity: 0.25,
+      roughness: 0.45,
+      metalness: 0.35,
+      transparent: true,
+      opacity: 0.74,
+      side: THREE.DoubleSide
+    });
+
+    const goldMat = new THREE.MeshStandardMaterial({
+      color: 0xC5A47E,
+      emissive: 0x4A3721,
+      emissiveIntensity: 0.25,
+      roughness: 0.38,
+      metalness: 0.45,
+      transparent: true,
+      opacity: 0.72,
+      side: THREE.DoubleSide
+    });
+
+    const bodyMat = new THREE.MeshStandardMaterial({
+      color: 0x35332F,
+      roughness: 0.6,
+      metalness: 0.2,
+      transparent: true,
+      opacity: 0.85
+    });
+
+    const butterflies = [];
+    for (let i = 0; i < butterflyCount; i++) {
+      const root = new THREE.Group();
+      const wingMat = i % 2 === 0 ? goldMat : walnutMat;
+
+      const body = new THREE.Mesh(bodyGeo, bodyMat);
+      root.add(body);
+
+      const rightPivot = new THREE.Group();
+      const rightWing = new THREE.Mesh(wingGeo, wingMat);
+      rightPivot.add(rightWing);
+      root.add(rightPivot);
+
+      const leftPivot = new THREE.Group();
+      const leftWing = new THREE.Mesh(wingGeo, wingMat);
+      leftWing.scale.x = -1;
+      leftPivot.add(leftWing);
+      root.add(leftPivot);
+
+      const scale = 0.65 + Math.random() * 0.55;
+      root.scale.setScalar(scale);
+
+      const xRange = isMobile ? 4.2 : 7.5;
+      const yRange = 3.2;
+      root.position.set(
+        (Math.random() - 0.5) * xRange * 2,
+        (Math.random() - 0.5) * yRange * 2,
+        (Math.random() - 0.5) * 3.5 - 0.5
+      );
+
+      scene.add(root);
+      butterflies.push({
+        root,
+        leftPivot,
+        rightPivot,
+        baseY: root.position.y,
+        phase: Math.random() * Math.PI * 2,
+        flapSpeed: 4.5 + Math.random() * 2.4,
+        vx: (Math.random() * 0.22 + 0.12) * (Math.random() < 0.5 ? 1 : -1),
+        bobSpeed: 0.6 + Math.random() * 0.6,
+        bobAmp: 0.22 + Math.random() * 0.28,
+        xLimit: xRange + 1.2
+      });
+    }
+
+    const updateSize = () => {
+      const width = section.clientWidth || 1;
+      const height = section.clientHeight || 1;
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+      renderer.setSize(width, height, false);
+    };
+    updateSize();
+
+    let resizeObserver = null;
+    if ('ResizeObserver' in window) {
+      resizeObserver = new ResizeObserver(updateSize);
+      resizeObserver.observe(section);
+    } else {
+      window.addEventListener('resize', updateSize);
+    }
+
+    let rafId = null;
+    let isInViewport = false;
+    let lastTime = performance.now();
+
+    const renderFrame = (now) => {
+      if (!isInViewport || document.hidden) {
+        rafId = null;
+        return;
+      }
+
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+      const t = now * 0.001;
+
+      for (let i = 0; i < butterflies.length; i++) {
+        const b = butterflies[i];
+        const flap = Math.sin(t * b.flapSpeed + b.phase) * 0.68 + 0.15;
+        b.rightPivot.rotation.z = flap;
+        b.leftPivot.rotation.z = -flap;
+
+        b.root.position.x += b.vx * dt;
+        b.root.position.y = b.baseY + Math.sin(t * b.bobSpeed + b.phase) * b.bobAmp;
+
+        // Gentle heading aligned with horizontal drift
+        const targetYaw = b.vx > 0 ? Math.PI * 0.35 : -Math.PI * 0.35;
+        b.root.rotation.y = targetYaw + Math.sin(t * 0.5 + b.phase) * 0.18;
+        b.root.rotation.x = 0.25 + Math.cos(t * b.bobSpeed + b.phase) * 0.08;
+
+        if (b.root.position.x > b.xLimit) b.root.position.x = -b.xLimit;
+        if (b.root.position.x < -b.xLimit) b.root.position.x = b.xLimit;
+      }
+
+      renderer.render(scene, camera);
+      rafId = requestAnimationFrame(renderFrame);
+    };
+
+    const startLoop = () => {
+      if (rafId !== null || document.hidden) return;
+      lastTime = performance.now();
+      rafId = requestAnimationFrame(renderFrame);
+    };
+
+    const stopLoop = () => {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        stopLoop();
+      } else if (isInViewport) {
+        startLoop();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
+    let vpObserver = null;
+    if ('IntersectionObserver' in window) {
+      vpObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          isInViewport = entry.isIntersecting;
+          if (isInViewport) {
+            startLoop();
+          } else {
+            stopLoop();
+          }
+        });
+      }, { threshold: 0.02 });
+      vpObserver.observe(section);
+    } else {
+      isInViewport = true;
+      startLoop();
+    }
+
+    const cleanup = () => {
+      stopLoop();
+      if (vpObserver) vpObserver.disconnect();
+      if (resizeObserver) resizeObserver.disconnect();
+      else window.removeEventListener('resize', updateSize);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      wingGeo.dispose();
+      bodyGeo.dispose();
+      walnutMat.dispose();
+      goldMat.dispose();
+      bodyMat.dispose();
+      renderer.dispose();
+    };
+    window.addEventListener('pagehide', cleanup, { once: true });
+  })();
+
   // --- Material & Finish Explorer Guide Tab Filter & Modal ---
   const materialTabBtns = document.querySelectorAll('.material-tab-btn');
   const materialCards = document.querySelectorAll('.material-card');
