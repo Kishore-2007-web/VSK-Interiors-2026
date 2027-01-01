@@ -24,8 +24,8 @@ Website upgrade progress
 0/8 completed
 [ done] Improve website fonts and typography.
 [ done] Update the colour theme and colour patterns.
-[ ] Add additional animations throughout the website.
-[ ] Add background animations.
+[ done] Add additional animations throughout the website.
+[ done] Add background animations.
 [ ] Add more navigation options in the header.
 [ ] Add a customer feedback feature.
 [ ] Create an FAQ section.
