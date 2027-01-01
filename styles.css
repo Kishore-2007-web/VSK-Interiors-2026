@@ -253,11 +253,84 @@ header a[href^="tel:"],
   line-height: 1.5;
 }
 
-/* Hero Dark Ambient Photography Overlay */
+/* Hero Dark Ambient Photography Overlay & Background Slideshow */
 .hero-gradient {
   min-height: calc(75vh + 30px);
   background: linear-gradient(135deg, rgba(29, 29, 27, 0.48) 0%, rgba(29, 29, 27, 0.72) 100%),
     url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat !important;
+}
+
+.hero-slideshow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 0;
+  z-index: 1;
+  transition: opacity 1.4s ease-in-out;
+  will-change: opacity, transform;
+}
+
+.hero-slide.is-active {
+  opacity: 1;
+  z-index: 2;
+}
+
+.hero-slide.hero-kb-a {
+  animation: heroKenBurnsA 7.5s ease-out forwards;
+}
+
+.hero-slide.hero-kb-b {
+  animation: heroKenBurnsB 7.5s ease-out forwards;
+}
+
+@keyframes heroKenBurnsA {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform: scale(1.07) translate3d(-1.2%, -0.8%, 0);
+  }
+}
+
+@keyframes heroKenBurnsB {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform: scale(1.07) translate3d(1.2%, -0.6%, 0);
+  }
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: linear-gradient(135deg, rgba(29, 29, 27, 0.48) 0%, rgba(29, 29, 27, 0.72) 100%);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide {
+    transition: none !important;
+  }
+
+  .hero-slide.hero-kb-a,
+  .hero-slide.hero-kb-b {
+    animation: none !important;
+    transform: none !important;
+  }
 }
 
 /* Service & Portfolio Cards */

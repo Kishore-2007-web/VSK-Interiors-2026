@@ -183,61 +183,74 @@
 
         <!-- Hero Section (+30px Height Adjustment) -->
         <section class="hero-gradient text-white py-28 lg:py-40 min-h-[calc(75vh+30px)] flex items-center relative"
+            <section id="hero-section"
+            class="hero-gradient text-white py-28 lg:py-40 min-h-[calc(75vh+30px)] flex items-center relative overflow-hidden"
             style="background: linear-gradient(135deg, rgba(29, 29, 27, 0.48) 0%, rgba(29, 29, 27, 0.72) 100%), url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-                <div class="grid lg:grid-cols-2 gap-12 items-center">
-
-                    <!-- Hero Left Text -->
-                    <div>
-                        <h2 id="hero-title"
-                            class="text-4xl sm:text-5xl lg:text-6xl font-bold heading-font mb-6 leading-tight text-white">
-                            Transform Your Space into a Dream Home</h2>
-                        <p id="hero-subtitle" class="text-xl text-soft-grey mb-8 max-w-xl font-normal">Premium interior
-                            design services in Ambattur, Chennai. From concept to completion, we bring your vision to
-                            life.</p>
-                        <a href="#contact" id="cta-button"
-                            class="vsk-btn vsk-btn--dark inline-block px-8 py-4 rounded-lg font-semibold text-lg shadow-lg">
-                            <span class="vsk-btn__label">Get Free Consultation</span>
-                            <span class="vsk-btn__blobs-wrap" aria-hidden="true"><span class="vsk-btn__blobs"><span
-                                        class="vsk-btn__blob"></span><span class="vsk-btn__blob"></span><span
-                                        class="vsk-btn__blob"></span><span class="vsk-btn__blob"></span></span></span>
-                            <svg class="vsk-btn__border" aria-hidden="true">
-                                <rect class="vsk-btn__rect" x="0" y="0" width="100%" height="100%" rx="8" ry="8"
-                                    pathLength="100" />
-                            </svg>
-                        </a>
+                <div id="hero-slideshow" class="hero-slideshow" aria-hidden="true">
+                    <div class="hero-slide is-active hero-kb-a"
+                        style="background-image: url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1920&q=80');">
                     </div>
+                    <div class="hero-slide"></div>
+                    <div class="hero-overlay"></div>
+                </div>
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+                    <div class="grid lg:grid-cols-2 gap-12 items-center">
 
-                    <!-- Hero Right Stats Glass Card -->
-                    <div id="hero-stats">
-                        <div class="bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20 shadow-xl">
-                            <div class="grid grid-cols-2 gap-8 text-center">
-                                <div>
-                                    <div class="text-4xl lg:text-5xl font-bold heading-font text-muted-gold counter-val"
-                                        data-target="75" data-suffix="+">75+</div>
-                                    <div class="text-soft-grey mt-2 text-sm font-medium">Projects Done</div>
-                                </div>
-                                <div>
-                                    <div class="text-4xl lg:text-5xl font-bold heading-font text-muted-gold counter-val"
-                                        data-target="15" data-suffix="+">15+</div>
-                                    <div class="text-soft-grey mt-2 text-sm font-medium">Years Experience</div>
-                                </div>
-                                <div>
-                                    <div class="text-4xl lg:text-5xl font-bold heading-font text-muted-gold counter-val"
-                                        data-target="65" data-suffix="+">65+</div>
-                                    <div class="text-soft-grey mt-2 text-sm font-medium">Happy Clients</div>
-                                </div>
-                                <div>
-                                    <div class="text-4xl lg:text-5xl font-bold heading-font text-muted-gold counter-val"
-                                        data-target="98" data-suffix="%">98%</div>
-                                    <div class="text-soft-grey mt-2 text-sm font-medium">Satisfaction</div>
+                        <!-- Hero Left Text -->
+                        <div>
+                            <h2 id="hero-title"
+                                class="text-4xl sm:text-5xl lg:text-6xl font-bold heading-font mb-6 leading-tight text-white">
+                                Transform Your Space into a Dream Home</h2>
+                            <p id="hero-subtitle" class="text-xl text-soft-grey mb-8 max-w-xl font-normal">Premium
+                                interior
+                                design services in Ambattur, Chennai. From concept to completion, we bring your vision
+                                to
+                                life.</p>
+                            <a href="#contact" id="cta-button"
+                                class="vsk-btn vsk-btn--dark inline-block px-8 py-4 rounded-lg font-semibold text-lg shadow-lg">
+                                <span class="vsk-btn__label">Get Free Consultation</span>
+                                <span class="vsk-btn__blobs-wrap" aria-hidden="true"><span class="vsk-btn__blobs"><span
+                                            class="vsk-btn__blob"></span><span class="vsk-btn__blob"></span><span
+                                            class="vsk-btn__blob"></span><span
+                                            class="vsk-btn__blob"></span></span></span>
+                                <svg class="vsk-btn__border" aria-hidden="true">
+                                    <rect class="vsk-btn__rect" x="0" y="0" width="100%" height="100%" rx="8" ry="8"
+                                        pathLength="100" />
+                                </svg>
+                            </a>
+                        </div>
+
+                        <!-- Hero Right Stats Glass Card -->
+                        <div id="hero-stats">
+                            <div class="bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20 shadow-xl">
+                                <div class="grid grid-cols-2 gap-8 text-center">
+                                    <div>
+                                        <div class="text-4xl lg:text-5xl font-bold heading-font text-muted-gold counter-val"
+                                            data-target="75" data-suffix="+">75+</div>
+                                        <div class="text-soft-grey mt-2 text-sm font-medium">Projects Done</div>
+                                    </div>
+                                    <div>
+                                        <div class="text-4xl lg:text-5xl font-bold heading-font text-muted-gold counter-val"
+                                            data-target="15" data-suffix="+">15+</div>
+                                        <div class="text-soft-grey mt-2 text-sm font-medium">Years Experience</div>
+                                    </div>
+                                    <div>
+                                        <div class="text-4xl lg:text-5xl font-bold heading-font text-muted-gold counter-val"
+                                            data-target="65" data-suffix="+">65+</div>
+                                        <div class="text-soft-grey mt-2 text-sm font-medium">Happy Clients</div>
+                                    </div>
+                                    <div>
+                                        <div class="text-4xl lg:text-5xl font-bold heading-font text-muted-gold counter-val"
+                                            data-target="98" data-suffix="%">98%</div>
+                                        <div class="text-soft-grey mt-2 text-sm font-medium">Satisfaction</div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
 
+                    </div>
                 </div>
-            </div>
         </section>
 
         <!-- Services Section -->

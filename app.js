@@ -1,6 +1,113 @@
 /* VSK Interiors - Interactive Application Script */
 document.addEventListener('DOMContentLoaded', () => {
 
+  // --- Hero Background Slideshow (Ken Burns + Preloaded Crossfade) ---
+  (() => {
+    const heroSection = document.getElementById('hero-section');
+    const slideshow = document.getElementById('hero-slideshow');
+    if (!heroSection || !slideshow) return;
+
+    const slides = Array.from(slideshow.querySelectorAll('.hero-slide'));
+    if (slides.length < 2) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const imgWidth = window.innerWidth < 768 ? 1080 : 1920;
+    const heroImages = [
+      `https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=${imgWidth}&q=80`, // Luxury living room
+      `https://images.unsplash.com/photo-1556912173-46c336c7fd55?auto=format&fit=crop&w=${imgWidth}&q=80`, // Modern modular kitchen
+      `https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=${imgWidth}&q=80`, // Elegant bedroom
+      `https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=${imgWidth}&q=80`, // Contemporary commercial interior
+      `https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=${imgWidth}&q=80`  // Premium interior design space
+    ];
+
+    let currentIndex = 0;
+    let activeLayer = 0;
+    let timerId = null;
+    let isHeroVisible = true;
+    const loadedCache = new Set([heroImages[0]]);
+
+    const preloadImage = (url) => new Promise((resolve) => {
+      if (loadedCache.has(url)) {
+        resolve(true);
+        return;
+      }
+      const img = new Image();
+      img.onload = () => {
+        loadedCache.add(url);
+        resolve(true);
+      };
+      img.onerror = () => resolve(false);
+      img.src = url;
+    });
+
+    const advanceSlide = async () => {
+      if (!isHeroVisible || document.hidden) return;
+
+      let nextIndex = (currentIndex + 1) % heroImages.length;
+      let attempts = 0;
+      let ready = await preloadImage(heroImages[nextIndex]);
+
+      while (!ready && attempts < heroImages.length - 1) {
+        attempts++;
+        nextIndex = (nextIndex + 1) % heroImages.length;
+        ready = await preloadImage(heroImages[nextIndex]);
+      }
+
+      if (!ready || !isHeroVisible || document.hidden) return;
+
+      const nextLayer = activeLayer === 0 ? 1 : 0;
+      const incoming = slides[nextLayer];
+      const outgoing = slides[activeLayer];
+      const kbClass = nextIndex % 2 === 0 ? 'hero-kb-a' : 'hero-kb-b';
+
+      incoming.style.backgroundImage = `url('${heroImages[nextIndex]}')`;
+      incoming.classList.remove('hero-kb-a', 'hero-kb-b');
+      void incoming.offsetWidth; // Restart Ken Burns cleanly on hidden layer
+      incoming.classList.add(kbClass, 'is-active');
+      outgoing.classList.remove('is-active');
+
+      currentIndex = nextIndex;
+      activeLayer = nextLayer;
+
+      // Preload one slide ahead in background
+      const upcomingIndex = (currentIndex + 1) % heroImages.length;
+      preloadImage(heroImages[upcomingIndex]);
+    };
+
+    const startSlideshow = () => {
+      if (timerId !== null || document.hidden || !isHeroVisible) return;
+      timerId = setInterval(advanceSlide, 5500);
+    };
+
+    const stopSlideshow = () => {
+      if (timerId !== null) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+    };
+
+    // Preload slide 2 early so first transition is seamless
+    preloadImage(heroImages[1]);
+
+    if ('IntersectionObserver' in window) {
+      const heroObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          isHeroVisible = entry.isIntersecting;
+          if (isHeroVisible) startSlideshow();
+          else stopSlideshow();
+        });
+      }, { threshold: 0.05 });
+      heroObserver.observe(heroSection);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopSlideshow();
+      else if (isHeroVisible) startSlideshow();
+    });
+
+    startSlideshow();
+  })();
+
   // --- Portfolio Data Store with Real Project List & Fallbacks ---
   const portfolioData = [
     // --- Unsplash Curated Highlights ---
