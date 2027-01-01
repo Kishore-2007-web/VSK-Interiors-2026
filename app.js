@@ -589,15 +589,17 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
+      const submitBtnLabel = submitBtn.querySelector('.vsk-btn__label') || submitBtn;
+
       // Button Spinner State
       submitBtn.disabled = true;
-      submitBtn.innerHTML = `<span class="spinner"></span> Processing Request...`;
+      submitBtnLabel.innerHTML = `<span class="spinner"></span> Processing Request...`;
 
       setTimeout(() => {
         submitBtn.disabled = false;
-        submitBtn.innerHTML = `✓ Enquiry Submitted!`;
-        submitBtn.classList.remove('bg-walnut', 'hover:bg-walnut-hover');
-        submitBtn.classList.add('bg-emerald-600');
+        submitBtnLabel.innerHTML = `✓ Enquiry Submitted!`;
+        submitBtn.classList.remove('vsk-btn');
+        submitBtn.classList.add('bg-emerald-600', 'text-white');
 
         showToast(`Thank you ${name}! Your consultation request has been received. Our team will contact you at ${phone} within 24 hours.`, 'success');
 
@@ -609,9 +611,9 @@ document.addEventListener('DOMContentLoaded', () => {
             window.open(`https://wa.me/918838635463?text=${waText}`, '_blank');
           }
           contactForm.reset();
-          submitBtn.innerHTML = `Submit Consultation Request`;
-          submitBtn.classList.remove('bg-emerald-600');
-          submitBtn.classList.add('bg-walnut', 'hover:bg-walnut-hover');
+          submitBtnLabel.innerHTML = `Submit Enquiry`;
+          submitBtn.classList.remove('bg-emerald-600', 'text-white');
+          submitBtn.classList.add('vsk-btn');
         }, 1500);
 
       }, 1200);
