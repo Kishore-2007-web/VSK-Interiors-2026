@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en" class="h-full scroll-smooth">
 
 <head>
@@ -22,6 +22,28 @@
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#F3EFE7',
+                        charcoal: '#292824',
+                        walnut: {
+                            DEFAULT: '#A17C5A',
+                            hover: '#8B6849',
+                        },
+                        'sand-beige': '#D8CDBD',
+                        'soft-grey': '#E5E2DC',
+                        'deep-black': '#1D1D1B',
+                        'dark-stone': '#35332F',
+                        'muted-gold': '#C5A47E',
+                        'text-secondary': '#5A5750',
+                    }
+                }
+            }
+        }
+    </script>
 
     <!-- Custom Fonts & Styles -->
     <link rel="stylesheet" href="./styles.css">
@@ -30,37 +52,37 @@
     <script src="./app.js" defer></script>
 </head>
 
-<body class="h-full bg-white text-gray-900 font-sans antialiased">
+<body class="h-full bg-ivory text-charcoal font-sans antialiased">
     <div id="app-wrapper" class="w-full h-full overflow-x-hidden">
 
         <!-- Header (Matching Reference Image) -->
-        <header class="bg-white shadow-sm sticky top-0 z-50 border-b border-gray-100">
+        <header class="bg-white shadow-sm sticky top-0 z-50 border-b border-sand-beige">
             <div class="w-full px-4 sm:px-6 lg:px-10 py-3 sm:py-4 flex justify-between items-center">
                 <div class="flex items-center">
                     <a href="#" class="flex items-center gap-3 group">
                         <img src="./logo.png" alt="VSK Interiors Logo"
                             class="h-10 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105">
                         <h1
-                            class="text-2xl sm:text-3xl font-bold heading-font text-gray-900 group-hover:text-amber-600 transition">
+                            class="text-2xl sm:text-3xl font-bold heading-font text-charcoal group-hover:text-walnut transition">
                             VSK Interiors</h1>
                     </a>
                 </div>
                 <nav class="hidden md:flex space-x-8">
-                    <a href="#services" class="text-gray-700 hover:text-amber-600 font-medium transition">Services</a>
-                    <a href="#portfolio" class="text-gray-700 hover:text-amber-600 font-medium transition">Portfolio</a>
+                    <a href="#services" class="text-charcoal/80 hover:text-walnut font-medium transition">Services</a>
+                    <a href="#portfolio" class="text-charcoal/80 hover:text-walnut font-medium transition">Portfolio</a>
                     <a href="#transformation"
-                        class="text-gray-700 hover:text-amber-600 font-medium transition">Before/After</a>
-                    <a href="#contact" class="text-gray-700 hover:text-amber-600 font-medium transition">Contact</a>
+                        class="text-charcoal/80 hover:text-walnut font-medium transition">Before/After</a>
+                    <a href="#contact" class="text-charcoal/80 hover:text-walnut font-medium transition">Contact</a>
                 </nav>
-                <a href="tel:+919444326403" class="hidden sm:block bg-amber-600 text-white px-6 py-2.5 rounded-lg font-medium
-                            hover:bg-amber-700 transition shadow-sm">
+                <a href="tel:+919444326403" class="hidden sm:block bg-walnut text-white px-6 py-2.5 rounded-lg font-medium
+                            hover:bg-walnut-hover transition shadow-sm">
                     Call Now </a>
             </div>
         </header>
 
         <!-- Hero Section (+30px Height Adjustment) -->
         <section class="hero-gradient text-white py-28 lg:py-40 min-h-[calc(75vh+30px)] flex items-center relative"
-            style="background: linear-gradient(135deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.7) 100%), url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;">
+            style="background: linear-gradient(135deg, rgba(29, 29, 27, 0.48) 0%, rgba(29, 29, 27, 0.72) 100%), url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
                 <div class="grid lg:grid-cols-2 gap-12 items-center">
 
@@ -69,11 +91,11 @@
                         <h2 id="hero-title"
                             class="text-4xl sm:text-5xl lg:text-6xl font-bold heading-font mb-6 leading-tight text-white">
                             Transform Your Space into a Dream Home</h2>
-                        <p id="hero-subtitle" class="text-xl text-gray-200 mb-8 max-w-xl font-normal">Premium interior
+                        <p id="hero-subtitle" class="text-xl text-soft-grey mb-8 max-w-xl font-normal">Premium interior
                             design services in Ambattur, Chennai. From concept to completion, we bring your vision to
                             life.</p>
                         <a href="#contact" id="cta-button"
-                            class="inline-block bg-amber-600 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-amber-700 transition shadow-lg">
+                            class="inline-block bg-walnut text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-walnut-hover transition shadow-lg">
                             Get Free Consultation</a>
                     </div>
 
@@ -82,24 +104,24 @@
                         <div class="bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20 shadow-xl">
                             <div class="grid grid-cols-2 gap-8 text-center">
                                 <div>
-                                    <div class="text-4xl lg:text-5xl font-bold heading-font text-amber-400 counter-val"
+                                    <div class="text-4xl lg:text-5xl font-bold heading-font text-muted-gold counter-val"
                                         data-target="75" data-suffix="+">75+</div>
-                                    <div class="text-gray-200 mt-2 text-sm font-medium">Projects Done</div>
+                                    <div class="text-soft-grey mt-2 text-sm font-medium">Projects Done</div>
                                 </div>
                                 <div>
-                                    <div class="text-4xl lg:text-5xl font-bold heading-font text-amber-400 counter-val"
+                                    <div class="text-4xl lg:text-5xl font-bold heading-font text-muted-gold counter-val"
                                         data-target="15" data-suffix="+">15+</div>
-                                    <div class="text-gray-200 mt-2 text-sm font-medium">Years Experience</div>
+                                    <div class="text-soft-grey mt-2 text-sm font-medium">Years Experience</div>
                                 </div>
                                 <div>
-                                    <div class="text-4xl lg:text-5xl font-bold heading-font text-amber-400 counter-val"
+                                    <div class="text-4xl lg:text-5xl font-bold heading-font text-muted-gold counter-val"
                                         data-target="65" data-suffix="+">65+</div>
-                                    <div class="text-gray-200 mt-2 text-sm font-medium">Happy Clients</div>
+                                    <div class="text-soft-grey mt-2 text-sm font-medium">Happy Clients</div>
                                 </div>
                                 <div>
-                                    <div class="text-4xl lg:text-5xl font-bold heading-font text-amber-400 counter-val"
+                                    <div class="text-4xl lg:text-5xl font-bold heading-font text-muted-gold counter-val"
                                         data-target="98" data-suffix="%">98%</div>
-                                    <div class="text-gray-200 mt-2 text-sm font-medium">Satisfaction</div>
+                                    <div class="text-soft-grey mt-2 text-sm font-medium">Satisfaction</div>
                                 </div>
                             </div>
                         </div>
@@ -110,11 +132,11 @@
         </section>
 
         <!-- Services Section -->
-        <section id="services" class="py-20 bg-gray-50">
+        <section id="services" class="py-20 bg-ivory">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center mb-16">
-                    <h3 id="services-title" class="text-4xl font-bold heading-font text-gray-900 mb-4">Our Services</h3>
-                    <p class="text-xl text-gray-600">Comprehensive interior solutions for every space</p>
+                    <h3 id="services-title" class="text-4xl font-bold heading-font text-charcoal mb-4">Our Services</h3>
+                    <p class="text-xl text-text-secondary">Comprehensive interior solutions for every space</p>
                 </div>
                 <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
 
@@ -125,20 +147,20 @@
                             alt="Modular Kitchen" class="h-48 w-full object-cover">
                         <div class="p-6">
                             <h4
-                                class="text-2xl font-bold heading-font text-gray-900 mb-3 group-hover:text-amber-600 transition">
+                                class="text-2xl font-bold heading-font text-charcoal mb-3 group-hover:text-walnut transition">
                                 Modular Kitchen</h4>
-                            <p class="text-gray-600 mb-4 text-sm">Contemporary kitchen designs with smart storage
+                            <p class="text-text-secondary mb-4 text-sm">Contemporary kitchen designs with smart storage
                                 solutions and premium finishes.</p>
-                            <ul class="space-y-2 text-gray-700 text-sm">
-                                <li class="flex items-center"><span class="text-amber-600 mr-2">✓</span> Custom layouts
+                            <ul class="space-y-2 text-charcoal/85 text-sm">
+                                <li class="flex items-center"><span class="text-walnut mr-2">✓</span> Custom layouts
                                 </li>
-                                <li class="flex items-center"><span class="text-amber-600 mr-2">✓</span> Premium
+                                <li class="flex items-center"><span class="text-walnut mr-2">✓</span> Premium
                                     materials</li>
-                                <li class="flex items-center"><span class="text-amber-600 mr-2">✓</span> Smart storage
+                                <li class="flex items-center"><span class="text-walnut mr-2">✓</span> Smart storage
                                 </li>
                             </ul>
                             <div
-                                class="mt-4 pt-3 text-xs font-semibold text-amber-600 border-t border-gray-100 flex items-center justify-between">
+                                class="mt-4 pt-3 text-xs font-semibold text-walnut border-t border-soft-grey flex items-center justify-between">
                                 <span>Click for Material Specs</span>
                                 <span>→</span>
                             </div>
@@ -152,20 +174,20 @@
                             alt="Wardrobes" class="h-48 w-full object-cover">
                         <div class="p-6">
                             <h4
-                                class="text-2xl font-bold heading-font text-gray-900 mb-3 group-hover:text-amber-600 transition">
+                                class="text-2xl font-bold heading-font text-charcoal mb-3 group-hover:text-walnut transition">
                                 Wardrobes</h4>
-                            <p class="text-gray-600 mb-4 text-sm">Spacious and elegant wardrobe designs tailored to your
+                            <p class="text-text-secondary mb-4 text-sm">Spacious and elegant wardrobe designs tailored to your
                                 storage needs.</p>
-                            <ul class="space-y-2 text-gray-700 text-sm">
-                                <li class="flex items-center"><span class="text-amber-600 mr-2">✓</span> Walk-in closets
+                            <ul class="space-y-2 text-charcoal/85 text-sm">
+                                <li class="flex items-center"><span class="text-walnut mr-2">✓</span> Walk-in closets
                                 </li>
-                                <li class="flex items-center"><span class="text-amber-600 mr-2">✓</span> Sliding doors
+                                <li class="flex items-center"><span class="text-walnut mr-2">✓</span> Sliding doors
                                 </li>
-                                <li class="flex items-center"><span class="text-amber-600 mr-2">✓</span> Custom
+                                <li class="flex items-center"><span class="text-walnut mr-2">✓</span> Custom
                                     organizers</li>
                             </ul>
                             <div
-                                class="mt-4 pt-3 text-xs font-semibold text-amber-600 border-t border-gray-100 flex items-center justify-between">
+                                class="mt-4 pt-3 text-xs font-semibold text-walnut border-t border-soft-grey flex items-center justify-between">
                                 <span>Click for Material Specs</span>
                                 <span>→</span>
                             </div>
@@ -179,19 +201,19 @@
                             alt="Living Room" class="h-48 w-full object-cover">
                         <div class="p-6">
                             <h4
-                                class="text-2xl font-bold heading-font text-gray-900 mb-3 group-hover:text-amber-600 transition">
+                                class="text-2xl font-bold heading-font text-charcoal mb-3 group-hover:text-walnut transition">
                                 Living Room</h4>
-                            <p class="text-gray-600 mb-4 text-sm">Elegant living spaces that blend comfort with
+                            <p class="text-text-secondary mb-4 text-sm">Elegant living spaces that blend comfort with
                                 contemporary aesthetics.</p>
-                            <ul class="space-y-2 text-gray-700 text-sm">
-                                <li class="flex items-center"><span class="text-amber-600 mr-2">✓</span> TV units</li>
-                                <li class="flex items-center"><span class="text-amber-600 mr-2">✓</span> Wall designs
+                            <ul class="space-y-2 text-charcoal/85 text-sm">
+                                <li class="flex items-center"><span class="text-walnut mr-2">✓</span> TV units</li>
+                                <li class="flex items-center"><span class="text-walnut mr-2">✓</span> Wall designs
                                 </li>
-                                <li class="flex items-center"><span class="text-amber-600 mr-2">✓</span> Lighting
+                                <li class="flex items-center"><span class="text-walnut mr-2">✓</span> Lighting
                                     solutions</li>
                             </ul>
                             <div
-                                class="mt-4 pt-3 text-xs font-semibold text-amber-600 border-t border-gray-100 flex items-center justify-between">
+                                class="mt-4 pt-3 text-xs font-semibold text-walnut border-t border-soft-grey flex items-center justify-between">
                                 <span>Click for Material Specs</span>
                                 <span>→</span>
                             </div>
@@ -205,19 +227,19 @@
                             class="h-48 w-full object-cover">
                         <div class="p-6">
                             <h4
-                                class="text-2xl font-bold heading-font text-gray-900 mb-3 group-hover:text-amber-600 transition">
+                                class="text-2xl font-bold heading-font text-charcoal mb-3 group-hover:text-walnut transition">
                                 Bedroom</h4>
-                            <p class="text-gray-600 mb-4 text-sm">Tranquil bedroom designs that create your perfect
+                            <p class="text-text-secondary mb-4 text-sm">Tranquil bedroom designs that create your perfect
                                 sanctuary.</p>
-                            <ul class="space-y-2 text-gray-700 text-sm">
-                                <li class="flex items-center"><span class="text-amber-600 mr-2">✓</span> Bed frames</li>
-                                <li class="flex items-center"><span class="text-amber-600 mr-2">✓</span> Study units
+                            <ul class="space-y-2 text-charcoal/85 text-sm">
+                                <li class="flex items-center"><span class="text-walnut mr-2">✓</span> Bed frames</li>
+                                <li class="flex items-center"><span class="text-walnut mr-2">✓</span> Study units
                                 </li>
-                                <li class="flex items-center"><span class="text-amber-600 mr-2">✓</span> Storage
+                                <li class="flex items-center"><span class="text-walnut mr-2">✓</span> Storage
                                     solutions</li>
                             </ul>
                             <div
-                                class="mt-4 pt-3 text-xs font-semibold text-amber-600 border-t border-gray-100 flex items-center justify-between">
+                                class="mt-4 pt-3 text-xs font-semibold text-walnut border-t border-soft-grey flex items-center justify-between">
                                 <span>Click for Material Specs</span>
                                 <span>→</span>
                             </div>
@@ -231,20 +253,20 @@
                             alt="Home Office" class="h-48 w-full object-cover">
                         <div class="p-6">
                             <h4
-                                class="text-2xl font-bold heading-font text-gray-900 mb-3 group-hover:text-amber-600 transition">
+                                class="text-2xl font-bold heading-font text-charcoal mb-3 group-hover:text-walnut transition">
                                 Home Office</h4>
-                            <p class="text-gray-600 mb-4 text-sm">Productive workspace designs for your work-from-home
+                            <p class="text-text-secondary mb-4 text-sm">Productive workspace designs for your work-from-home
                                 needs.</p>
-                            <ul class="space-y-2 text-gray-700 text-sm">
-                                <li class="flex items-center"><span class="text-amber-600 mr-2">✓</span> Ergonomic desks
+                            <ul class="space-y-2 text-charcoal/85 text-sm">
+                                <li class="flex items-center"><span class="text-walnut mr-2">✓</span> Ergonomic desks
                                 </li>
-                                <li class="flex items-center"><span class="text-amber-600 mr-2">✓</span> Book shelves
+                                <li class="flex items-center"><span class="text-walnut mr-2">✓</span> Book shelves
                                 </li>
-                                <li class="flex items-center"><span class="text-amber-600 mr-2">✓</span> Cable
+                                <li class="flex items-center"><span class="text-walnut mr-2">✓</span> Cable
                                     management</li>
                             </ul>
                             <div
-                                class="mt-4 pt-3 text-xs font-semibold text-amber-600 border-t border-gray-100 flex items-center justify-between">
+                                class="mt-4 pt-3 text-xs font-semibold text-walnut border-t border-soft-grey flex items-center justify-between">
                                 <span>Click for Material Specs</span>
                                 <span>→</span>
                             </div>
@@ -258,19 +280,19 @@
                             alt="Full Home Interior" class="h-48 w-full object-cover">
                         <div class="p-6">
                             <h4
-                                class="text-2xl font-bold heading-font text-gray-900 mb-3 group-hover:text-amber-600 transition">
+                                class="text-2xl font-bold heading-font text-charcoal mb-3 group-hover:text-walnut transition">
                                 Full Home Interior</h4>
-                            <p class="text-gray-600 mb-4 text-sm">Complete home transformation with end-to-end interior
+                            <p class="text-text-secondary mb-4 text-sm">Complete home transformation with end-to-end interior
                                 solutions.</p>
-                            <ul class="space-y-2 text-gray-700 text-sm">
-                                <li class="flex items-center"><span class="text-amber-600 mr-2">✓</span> 3D designs</li>
-                                <li class="flex items-center"><span class="text-amber-600 mr-2">✓</span> Project
+                            <ul class="space-y-2 text-charcoal/85 text-sm">
+                                <li class="flex items-center"><span class="text-walnut mr-2">✓</span> 3D designs</li>
+                                <li class="flex items-center"><span class="text-walnut mr-2">✓</span> Project
                                     management</li>
-                                <li class="flex items-center"><span class="text-amber-600 mr-2">✓</span> 10-year
+                                <li class="flex items-center"><span class="text-walnut mr-2">✓</span> 10-year
                                     warranty</li>
                             </ul>
                             <div
-                                class="mt-4 pt-3 text-xs font-semibold text-amber-600 border-t border-gray-100 flex items-center justify-between">
+                                class="mt-4 pt-3 text-xs font-semibold text-walnut border-t border-soft-grey flex items-center justify-between">
                                 <span>Click for Material Specs</span>
                                 <span>→</span>
                             </div>
@@ -283,17 +305,17 @@
 
         <!-- Material & Finish Explorer Guide Section -->
         <section id="materials"
-            class="py-20 bg-slate-900 text-white border-t border-b border-slate-800 relative overflow-hidden">
+            class="py-20 bg-deep-black text-white border-t border-b border-dark-stone relative overflow-hidden">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 <div class="text-center mb-14">
                     <span
-                        class="text-amber-400 font-bold uppercase tracking-wider text-xs bg-amber-400/10 px-4 py-1.5 rounded-full border border-amber-400/20">
+                        class="text-muted-gold font-bold uppercase tracking-wider text-xs bg-muted-gold/10 px-4 py-1.5 rounded-full border border-muted-gold/25">
                         Crafted With Certified Premium Materials
                     </span>
                     <h3 class="text-4xl sm:text-5xl font-bold heading-font text-white mt-4 mb-4">
                         Material & Finish Explorer Guide
                     </h3>
-                    <p class="text-lg text-slate-300 max-w-3xl mx-auto font-normal">
+                    <p class="text-lg text-sand-beige max-w-3xl mx-auto font-normal">
                         Understand the superior wood cores, anti-scratch finishes, and European soft-close hardware
                         engineered into every VSK Modular Kitchen & Custom Carpentry project.
                     </p>
@@ -301,22 +323,22 @@
                     <!-- Interactive Filter Tabs -->
                     <div class="flex flex-wrap justify-center gap-3 mt-8" id="material-tabs">
                         <button
-                            class="material-tab-btn active bg-amber-600 text-white text-xs font-bold px-6 py-3 rounded-full transition shadow-lg flex items-center gap-2"
+                            class="material-tab-btn active bg-walnut text-white text-xs font-bold px-6 py-3 rounded-full transition shadow-lg flex items-center gap-2"
                             data-mat-category="all">
                             <span>✨ View All Materials</span>
                         </button>
                         <button
-                            class="material-tab-btn bg-slate-800 text-slate-300 hover:text-white border border-slate-700 text-xs font-bold px-6 py-3 rounded-full transition flex items-center gap-2"
+                            class="material-tab-btn bg-dark-stone text-sand-beige hover:text-white border border-sand-beige/25 text-xs font-bold px-6 py-3 rounded-full transition flex items-center gap-2"
                             data-mat-category="core">
                             <span>🪵 Wood & Plywood Cores</span>
                         </button>
                         <button
-                            class="material-tab-btn bg-slate-800 text-slate-300 hover:text-white border border-slate-700 text-xs font-bold px-6 py-3 rounded-full transition flex items-center gap-2"
+                            class="material-tab-btn bg-dark-stone text-sand-beige hover:text-white border border-sand-beige/25 text-xs font-bold px-6 py-3 rounded-full transition flex items-center gap-2"
                             data-mat-category="finishes">
                             <span>🎨 Exterior Finishes & Louvers</span>
                         </button>
                         <button
-                            class="material-tab-btn bg-slate-800 text-slate-300 hover:text-white border border-slate-700 text-xs font-bold px-6 py-3 rounded-full transition flex items-center gap-2"
+                            class="material-tab-btn bg-dark-stone text-sand-beige hover:text-white border border-sand-beige/25 text-xs font-bold px-6 py-3 rounded-full transition flex items-center gap-2"
                             data-mat-category="hardware">
                             <span>⚙️ Soft-Close Hardware & Stone</span>
                         </button>
@@ -326,41 +348,41 @@
                 <!-- Material Cards Grid -->
                 <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="material-grid">
                     <!-- Item 1: BWR Marine Plywood -->
-                    <div class="material-card bg-slate-800/80 rounded-2xl border border-slate-700/80 overflow-hidden hover:border-amber-500/60 transition-all duration-300 hover:-translate-y-1 shadow-xl flex flex-col justify-between"
+                    <div class="material-card bg-dark-stone rounded-2xl border border-sand-beige/20 overflow-hidden hover:border-muted-gold/60 transition-all duration-300 hover:-translate-y-1 shadow-xl flex flex-col justify-between"
                         data-category="core">
                         <div>
-                            <div class="h-48 relative overflow-hidden bg-slate-950">
+                            <div class="h-48 relative overflow-hidden bg-deep-black">
                                 <img src="https://images.unsplash.com/photo-1546484475-7f7bd55792da?w=800&q=80"
                                     alt="BWR Marine Plywood" class="w-full h-full object-cover">
                                 <span
-                                    class="absolute top-3 right-3 bg-emerald-600 text-white font-bold text-[10px] uppercase tracking-wider px-3 py-1 rounded-full shadow">100%
+                                    class="absolute top-3 right-3 bg-walnut text-white font-bold text-[10px] uppercase tracking-wider px-3 py-1 rounded-full shadow">100%
                                     Waterproof</span>
                                 <span
-                                    class="absolute bottom-3 left-3 bg-slate-900/80 backdrop-blur-md text-amber-400 font-bold text-xs px-3 py-1 rounded-lg border border-amber-400/20">ISO
+                                    class="absolute bottom-3 left-3 bg-deep-black/85 backdrop-blur-md text-muted-gold font-bold text-xs px-3 py-1 rounded-lg border border-muted-gold/30">ISO
                                     710 BWR Grade</span>
                             </div>
                             <div class="p-6">
                                 <h4 class="text-xl font-bold heading-font text-white mb-2">BWR Grade Marine Plywood</h4>
-                                <p class="text-slate-300 text-xs leading-relaxed mb-4">Boiling Water Resistant marine
+                                <p class="text-soft-grey/90 text-xs leading-relaxed mb-4">Boiling Water Resistant marine
                                     plywood bonded with synthetic phenol formaldehyde resin. 100% termite-proof and
                                     moisture-resilient core.</p>
                                 <div
-                                    class="space-y-2 text-xs text-slate-300 bg-slate-900/60 p-3.5 rounded-xl border border-slate-800 mb-4">
-                                    <div class="flex justify-between"><span class="text-slate-400">Best Used For:</span>
+                                    class="space-y-2 text-xs text-soft-grey bg-deep-black/60 p-3.5 rounded-xl border border-sand-beige/15 mb-4">
+                                    <div class="flex justify-between"><span class="text-sand-beige/80">Best Used For:</span>
                                         <span class="text-white font-semibold">Kitchen Cabinets & Sink Area</span>
                                     </div>
-                                    <div class="flex justify-between"><span class="text-slate-400">Water
-                                            Resistance:</span> <span class="text-emerald-400 font-bold">100% Boiling
+                                    <div class="flex justify-between"><span class="text-sand-beige/80">Water
+                                            Resistance:</span> <span class="text-muted-gold font-bold">100% Boiling
                                             Water Proof</span></div>
-                                    <div class="flex justify-between"><span class="text-slate-400">Warranty:</span>
-                                        <span class="text-amber-400 font-semibold">10 Years Replacement</span>
+                                    <div class="flex justify-between"><span class="text-sand-beige/80">Warranty:</span>
+                                        <span class="text-muted-gold font-semibold">10 Years Replacement</span>
                                     </div>
                                 </div>
                             </div>
                         </div>
                         <div class="px-6 pb-6">
                             <button
-                                class="mat-detail-btn w-full bg-amber-600/20 hover:bg-amber-600 text-amber-300 hover:text-white border border-amber-500/30 text-xs font-bold py-2.5 rounded-lg transition"
+                                class="mat-detail-btn w-full bg-muted-gold/15 hover:bg-walnut text-muted-gold hover:text-white border border-muted-gold/35 text-xs font-bold py-2.5 rounded-lg transition"
                                 data-title="BWR Grade Marine Plywood"
                                 data-desc="Boiling Water Resistant (BWR) Marine Plywood engineered for extreme humidity and direct water contact. Treated with anti-termite chemicals during manufacturing."
                                 data-specs="Ideal for Kitchen Under-Sink Units, Bathroom Vanities & Heavy Storage|Resists warping, fungal decay & moisture expansion|10-Year Full Replacement Guarantee">View
@@ -369,42 +391,42 @@
                     </div>
 
                     <!-- Item 2: High-Gloss Acrylic Finish -->
-                    <div class="material-card bg-slate-800/80 rounded-2xl border border-slate-700/80 overflow-hidden hover:border-amber-500/60 transition-all duration-300 hover:-translate-y-1 shadow-xl flex flex-col justify-between"
+                    <div class="material-card bg-dark-stone rounded-2xl border border-sand-beige/20 overflow-hidden hover:border-muted-gold/60 transition-all duration-300 hover:-translate-y-1 shadow-xl flex flex-col justify-between"
                         data-category="finishes">
                         <div>
-                            <div class="h-48 relative overflow-hidden bg-slate-950">
+                            <div class="h-48 relative overflow-hidden bg-deep-black">
                                 <img src="https://images.unsplash.com/photo-1556912173-46c336c7fd55?w=800&q=80"
                                     alt="High-Gloss Acrylic Finish" class="w-full h-full object-cover">
                                 <span
-                                    class="absolute top-3 right-3 bg-amber-600 text-white font-bold text-[10px] uppercase tracking-wider px-3 py-1 rounded-full shadow">Mirror
+                                    class="absolute top-3 right-3 bg-walnut text-white font-bold text-[10px] uppercase tracking-wider px-3 py-1 rounded-full shadow">Mirror
                                     Reflective</span>
                                 <span
-                                    class="absolute bottom-3 left-3 bg-slate-900/80 backdrop-blur-md text-amber-400 font-bold text-xs px-3 py-1 rounded-lg border border-amber-400/20">Anti-Scratch
+                                    class="absolute bottom-3 left-3 bg-deep-black/85 backdrop-blur-md text-muted-gold font-bold text-xs px-3 py-1 rounded-lg border border-muted-gold/30">Anti-Scratch
                                     Acrylic</span>
                             </div>
                             <div class="p-6">
                                 <h4 class="text-xl font-bold heading-font text-white mb-2">High-Gloss Premium Acrylic
                                 </h4>
-                                <p class="text-slate-300 text-xs leading-relaxed mb-4">Mirror-finish acrylic sheets
+                                <p class="text-soft-grey/90 text-xs leading-relaxed mb-4">Mirror-finish acrylic sheets
                                     pressed onto high-density boards. Offers flawless reflective sheen, seamless edge
                                     banding, and non-fading color clarity.</p>
                                 <div
-                                    class="space-y-2 text-xs text-slate-300 bg-slate-900/60 p-3.5 rounded-xl border border-slate-800 mb-4">
-                                    <div class="flex justify-between"><span class="text-slate-400">Best Used For:</span>
+                                    class="space-y-2 text-xs text-soft-grey bg-deep-black/60 p-3.5 rounded-xl border border-sand-beige/15 mb-4">
+                                    <div class="flex justify-between"><span class="text-sand-beige/80">Best Used For:</span>
                                         <span class="text-white font-semibold">Modular Kitchen Shutters</span>
                                     </div>
-                                    <div class="flex justify-between"><span class="text-slate-400">Surface
-                                            Finish:</span> <span class="text-amber-300 font-bold">Ultra-High Gloss
+                                    <div class="flex justify-between"><span class="text-sand-beige/80">Surface
+                                            Finish:</span> <span class="text-muted-gold font-bold">Ultra-High Gloss
                                             Mirror</span></div>
-                                    <div class="flex justify-between"><span class="text-slate-400">Maintenance:</span>
-                                        <span class="text-emerald-400 font-semibold">Easy Wipe Clean</span>
+                                    <div class="flex justify-between"><span class="text-sand-beige/80">Maintenance:</span>
+                                        <span class="text-muted-gold font-semibold">Easy Wipe Clean</span>
                                     </div>
                                 </div>
                             </div>
                         </div>
                         <div class="px-6 pb-6">
                             <button
-                                class="mat-detail-btn w-full bg-amber-600/20 hover:bg-amber-600 text-amber-300 hover:text-white border border-amber-500/30 text-xs font-bold py-2.5 rounded-lg transition"
+                                class="mat-detail-btn w-full bg-muted-gold/15 hover:bg-walnut text-muted-gold hover:text-white border border-muted-gold/35 text-xs font-bold py-2.5 rounded-lg transition"
                                 data-title="High-Gloss Premium Acrylic"
                                 data-desc="European-grade acrylic laminates providing a glass-like mirror surface. UV resistant to prevent yellowing or discoloration over time."
                                 data-specs="Anti-scratch protective coat|2mm matching PVC seamless edge banding|Zero optical distortion mirror finish">View
@@ -413,42 +435,42 @@
                     </div>
 
                     <!-- Item 3: Hettich & Hafele Soft-Close Tandem Hardware -->
-                    <div class="material-card bg-slate-800/80 rounded-2xl border border-slate-700/80 overflow-hidden hover:border-amber-500/60 transition-all duration-300 hover:-translate-y-1 shadow-xl flex flex-col justify-between"
+                    <div class="material-card bg-dark-stone rounded-2xl border border-sand-beige/20 overflow-hidden hover:border-muted-gold/60 transition-all duration-300 hover:-translate-y-1 shadow-xl flex flex-col justify-between"
                         data-category="hardware">
                         <div>
-                            <div class="h-48 relative overflow-hidden bg-slate-950">
+                            <div class="h-48 relative overflow-hidden bg-deep-black">
                                 <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=800&q=80"
                                     alt="German Hardware Fittings" class="w-full h-full object-cover">
                                 <span
-                                    class="absolute top-3 right-3 bg-blue-600 text-white font-bold text-[10px] uppercase tracking-wider px-3 py-1 rounded-full shadow">German
+                                    class="absolute top-3 right-3 bg-walnut text-white font-bold text-[10px] uppercase tracking-wider px-3 py-1 rounded-full shadow">German
                                     Engineering</span>
                                 <span
-                                    class="absolute bottom-3 left-3 bg-slate-900/80 backdrop-blur-md text-amber-400 font-bold text-xs px-3 py-1 rounded-lg border border-amber-400/20">Hettich
+                                    class="absolute bottom-3 left-3 bg-deep-black/85 backdrop-blur-md text-muted-gold font-bold text-xs px-3 py-1 rounded-lg border border-muted-gold/30">Hettich
                                     / Hafele / Blum</span>
                             </div>
                             <div class="p-6">
                                 <h4 class="text-xl font-bold heading-font text-white mb-2">Soft-Close Tandem Hardware
                                 </h4>
-                                <p class="text-slate-300 text-xs leading-relaxed mb-4">Precision German-engineered
+                                <p class="text-soft-grey/90 text-xs leading-relaxed mb-4">Precision German-engineered
                                     soft-close drawer channels, hydraulic lift-up flap systems, and silent 3D adjustable
                                     concealed hinges.</p>
                                 <div
-                                    class="space-y-2 text-xs text-slate-300 bg-slate-900/60 p-3.5 rounded-xl border border-slate-800 mb-4">
-                                    <div class="flex justify-between"><span class="text-slate-400">Load Capacity:</span>
+                                    class="space-y-2 text-xs text-soft-grey bg-deep-black/60 p-3.5 rounded-xl border border-sand-beige/15 mb-4">
+                                    <div class="flex justify-between"><span class="text-sand-beige/80">Load Capacity:</span>
                                         <span class="text-white font-semibold">30kg - 65kg per drawer</span>
                                     </div>
-                                    <div class="flex justify-between"><span class="text-slate-400">Mechanism:</span>
-                                        <span class="text-blue-400 font-bold">Integrated Hydraulic Cushion</span>
+                                    <div class="flex justify-between"><span class="text-sand-beige/80">Mechanism:</span>
+                                        <span class="text-muted-gold font-bold">Integrated Hydraulic Cushion</span>
                                     </div>
-                                    <div class="flex justify-between"><span class="text-slate-400">Tested Cycle:</span>
-                                        <span class="text-emerald-400 font-semibold">1,00,000 Open/Close Cycles</span>
+                                    <div class="flex justify-between"><span class="text-sand-beige/80">Tested Cycle:</span>
+                                        <span class="text-muted-gold font-semibold">1,00,000 Open/Close Cycles</span>
                                     </div>
                                 </div>
                             </div>
                         </div>
                         <div class="px-6 pb-6">
                             <button
-                                class="mat-detail-btn w-full bg-amber-600/20 hover:bg-amber-600 text-amber-300 hover:text-white border border-amber-500/30 text-xs font-bold py-2.5 rounded-lg transition"
+                                class="mat-detail-btn w-full bg-muted-gold/15 hover:bg-walnut text-muted-gold hover:text-white border border-muted-gold/35 text-xs font-bold py-2.5 rounded-lg transition"
                                 data-title="German Soft-Close Hardware"
                                 data-desc="Heavy-duty tandem box drawer channels, bi-fold lift systems, and soft-close hinges from Hettich and Hafele. Eliminates slamming noise and hardware wear."
                                 data-specs="Full extension drawer visibility|Corrosion-resistant stainless steel & zinc alloy|Lifetime smooth glide performance">View
@@ -457,40 +479,40 @@
                     </div>
 
                     <!-- Item 4: Teak Wood Veneer & PU Polish -->
-                    <div class="material-card bg-slate-800/80 rounded-2xl border border-slate-700/80 overflow-hidden hover:border-amber-500/60 transition-all duration-300 hover:-translate-y-1 shadow-xl flex flex-col justify-between"
+                    <div class="material-card bg-dark-stone rounded-2xl border border-sand-beige/20 overflow-hidden hover:border-muted-gold/60 transition-all duration-300 hover:-translate-y-1 shadow-xl flex flex-col justify-between"
                         data-category="finishes">
                         <div>
-                            <div class="h-48 relative overflow-hidden bg-slate-950">
+                            <div class="h-48 relative overflow-hidden bg-deep-black">
                                 <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?w=800&q=80"
                                     alt="Natural Teak Veneer" class="w-full h-full object-cover">
                                 <span
-                                    class="absolute top-3 right-3 bg-amber-700 text-white font-bold text-[10px] uppercase tracking-wider px-3 py-1 rounded-full shadow">Natural
+                                    class="absolute top-3 right-3 bg-walnut text-white font-bold text-[10px] uppercase tracking-wider px-3 py-1 rounded-full shadow">Natural
                                     Grain</span>
                                 <span
-                                    class="absolute bottom-3 left-3 bg-slate-900/80 backdrop-blur-md text-amber-400 font-bold text-xs px-3 py-1 rounded-lg border border-amber-400/20">PU
+                                    class="absolute bottom-3 left-3 bg-deep-black/85 backdrop-blur-md text-muted-gold font-bold text-xs px-3 py-1 rounded-lg border border-muted-gold/30">PU
                                     Lacquer Finished</span>
                             </div>
                             <div class="p-6">
                                 <h4 class="text-xl font-bold heading-font text-white mb-2">Natural Teak Veneer & PU
                                     Finish</h4>
-                                <p class="text-slate-300 text-xs leading-relaxed mb-4">Genuine natural wood timber
+                                <p class="text-soft-grey/90 text-xs leading-relaxed mb-4">Genuine natural wood timber
                                     veneers sealed with multi-coat Polyurethane (PU) clear lacquer polish for timeless
                                     luxury warmth.</p>
                                 <div
-                                    class="space-y-2 text-xs text-slate-300 bg-slate-900/60 p-3.5 rounded-xl border border-slate-800 mb-4">
-                                    <div class="flex justify-between"><span class="text-slate-400">Best Used For:</span>
+                                    class="space-y-2 text-xs text-soft-grey bg-deep-black/60 p-3.5 rounded-xl border border-sand-beige/15 mb-4">
+                                    <div class="flex justify-between"><span class="text-sand-beige/80">Best Used For:</span>
                                         <span class="text-white font-semibold">Living Room TV Walls & Doors</span>
                                     </div>
-                                    <div class="flex justify-between"><span class="text-slate-400">Coating:</span> <span
-                                            class="text-amber-300 font-bold">Polyurethane (Matte / Gloss)</span></div>
-                                    <div class="flex justify-between"><span class="text-slate-400">Texture:</span> <span
-                                            class="text-emerald-400 font-semibold">Authentic Wood Grain</span></div>
+                                    <div class="flex justify-between"><span class="text-sand-beige/80">Coating:</span> <span
+                                            class="text-muted-gold font-bold">Polyurethane (Matte / Gloss)</span></div>
+                                    <div class="flex justify-between"><span class="text-sand-beige/80">Texture:</span> <span
+                                            class="text-muted-gold font-semibold">Authentic Wood Grain</span></div>
                                 </div>
                             </div>
                         </div>
                         <div class="px-6 pb-6">
                             <button
-                                class="mat-detail-btn w-full bg-amber-600/20 hover:bg-amber-600 text-amber-300 hover:text-white border border-amber-500/30 text-xs font-bold py-2.5 rounded-lg transition"
+                                class="mat-detail-btn w-full bg-muted-gold/15 hover:bg-walnut text-muted-gold hover:text-white border border-muted-gold/35 text-xs font-bold py-2.5 rounded-lg transition"
                                 data-title="Natural Teak Veneer & PU Polish"
                                 data-desc="Real natural teak wood slices bonded to calibrated plywood cores. Coated with Italian PU spray lacquer for heat, stain, and scratch protection."
                                 data-specs="Unique natural wood grain patterns|Resistant to yellowing & moisture spots|Rich luxury aesthetic for accent walls">View
@@ -499,40 +521,40 @@
                     </div>
 
                     <!-- Item 5: HDMR Moisture-Resistant Board -->
-                    <div class="material-card bg-slate-800/80 rounded-2xl border border-slate-700/80 overflow-hidden hover:border-amber-500/60 transition-all duration-300 hover:-translate-y-1 shadow-xl flex flex-col justify-between"
+                    <div class="material-card bg-dark-stone rounded-2xl border border-sand-beige/20 overflow-hidden hover:border-muted-gold/60 transition-all duration-300 hover:-translate-y-1 shadow-xl flex flex-col justify-between"
                         data-category="core">
                         <div>
-                            <div class="h-48 relative overflow-hidden bg-slate-950">
+                            <div class="h-48 relative overflow-hidden bg-deep-black">
                                 <img src="https://images.unsplash.com/photo-1533090161767-e6ffed986c88?w=800&q=80"
                                     alt="HDMR Board" class="w-full h-full object-cover">
                                 <span
-                                    class="absolute top-3 right-3 bg-purple-600 text-white font-bold text-[10px] uppercase tracking-wider px-3 py-1 rounded-full shadow">High
+                                    class="absolute top-3 right-3 bg-walnut text-white font-bold text-[10px] uppercase tracking-wider px-3 py-1 rounded-full shadow">High
                                     Density</span>
                                 <span
-                                    class="absolute bottom-3 left-3 bg-slate-900/80 backdrop-blur-md text-amber-400 font-bold text-xs px-3 py-1 rounded-lg border border-amber-400/20">HDMR
+                                    class="absolute bottom-3 left-3 bg-deep-black/85 backdrop-blur-md text-muted-gold font-bold text-xs px-3 py-1 rounded-lg border border-muted-gold/30">HDMR
                                     Grade</span>
                             </div>
                             <div class="p-6">
                                 <h4 class="text-xl font-bold heading-font text-white mb-2">HDMR Moisture-Resistant Board
                                 </h4>
-                                <p class="text-slate-300 text-xs leading-relaxed mb-4">High Density Moisture Resistant
+                                <p class="text-soft-grey/90 text-xs leading-relaxed mb-4">High Density Moisture Resistant
                                     board with ultra-compact fiber density. Exceptional screw-holding strength and
                                     flawless CNC routing adaptability.</p>
                                 <div
-                                    class="space-y-2 text-xs text-slate-300 bg-slate-900/60 p-3.5 rounded-xl border border-slate-800 mb-4">
-                                    <div class="flex justify-between"><span class="text-slate-400">Best Used For:</span>
+                                    class="space-y-2 text-xs text-soft-grey bg-deep-black/60 p-3.5 rounded-xl border border-sand-beige/15 mb-4">
+                                    <div class="flex justify-between"><span class="text-sand-beige/80">Best Used For:</span>
                                         <span class="text-white font-semibold">Wardrobes, Lofts & Shutters</span>
                                     </div>
-                                    <div class="flex justify-between"><span class="text-slate-400">Density:</span> <span
-                                            class="text-purple-300 font-bold">> 850 kg/m³ High Compression</span></div>
-                                    <div class="flex justify-between"><span class="text-slate-400">Feature:</span> <span
-                                            class="text-emerald-400 font-semibold">Termite & Borer Proof</span></div>
+                                    <div class="flex justify-between"><span class="text-sand-beige/80">Density:</span> <span
+                                            class="text-muted-gold font-bold">> 850 kg/m³ High Compression</span></div>
+                                    <div class="flex justify-between"><span class="text-sand-beige/80">Feature:</span> <span
+                                            class="text-muted-gold font-semibold">Termite & Borer Proof</span></div>
                                 </div>
                             </div>
                         </div>
                         <div class="px-6 pb-6">
                             <button
-                                class="mat-detail-btn w-full bg-amber-600/20 hover:bg-amber-600 text-amber-300 hover:text-white border border-amber-500/30 text-xs font-bold py-2.5 rounded-lg transition"
+                                class="mat-detail-btn w-full bg-muted-gold/15 hover:bg-walnut text-muted-gold hover:text-white border border-muted-gold/35 text-xs font-bold py-2.5 rounded-lg transition"
                                 data-title="HDMR Moisture-Resistant Board"
                                 data-desc="High Density Moisture Resistant fiberboard crafted using specialized wood chips and adhesive resins under extreme pressure."
                                 data-specs="Ideal for complex CNC lattice & jali carving|Zero chipping edge machine finish|Moisture resistant for bedroom & hall furniture">View
@@ -541,43 +563,43 @@
                     </div>
 
                     <!-- Item 6: Quartz & Granite Countertops -->
-                    <div class="material-card bg-slate-800/80 rounded-2xl border border-slate-700/80 overflow-hidden hover:border-amber-500/60 transition-all duration-300 hover:-translate-y-1 shadow-xl flex flex-col justify-between"
+                    <div class="material-card bg-dark-stone rounded-2xl border border-sand-beige/20 overflow-hidden hover:border-muted-gold/60 transition-all duration-300 hover:-translate-y-1 shadow-xl flex flex-col justify-between"
                         data-category="hardware">
                         <div>
-                            <div class="h-48 relative overflow-hidden bg-slate-950">
+                            <div class="h-48 relative overflow-hidden bg-deep-black">
                                 <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80"
                                     alt="Quartz Countertop" class="w-full h-full object-cover">
                                 <span
-                                    class="absolute top-3 right-3 bg-teal-600 text-white font-bold text-[10px] uppercase tracking-wider px-3 py-1 rounded-full shadow">Non-Porous
+                                    class="absolute top-3 right-3 bg-walnut text-white font-bold text-[10px] uppercase tracking-wider px-3 py-1 rounded-full shadow">Non-Porous
                                     Stone</span>
                                 <span
-                                    class="absolute bottom-3 left-3 bg-slate-900/80 backdrop-blur-md text-amber-400 font-bold text-xs px-3 py-1 rounded-lg border border-amber-400/20">Quartz
+                                    class="absolute bottom-3 left-3 bg-deep-black/85 backdrop-blur-md text-muted-gold font-bold text-xs px-3 py-1 rounded-lg border border-muted-gold/30">Quartz
                                     & Granite</span>
                             </div>
                             <div class="p-6">
                                 <h4 class="text-xl font-bold heading-font text-white mb-2">Engineered Quartz & Granite
                                     Countertops</h4>
-                                <p class="text-slate-300 text-xs leading-relaxed mb-4">Hygienic, stain-resistant
+                                <p class="text-soft-grey/90 text-xs leading-relaxed mb-4">Hygienic, stain-resistant
                                     engineered quartz stone slabs with chamfered edge profiles designed for heavy Indian
                                     kitchen cooking.</p>
                                 <div
-                                    class="space-y-2 text-xs text-slate-300 bg-slate-900/60 p-3.5 rounded-xl border border-slate-800 mb-4">
-                                    <div class="flex justify-between"><span class="text-slate-400">Best Used For:</span>
+                                    class="space-y-2 text-xs text-soft-grey bg-deep-black/60 p-3.5 rounded-xl border border-sand-beige/15 mb-4">
+                                    <div class="flex justify-between"><span class="text-sand-beige/80">Best Used For:</span>
                                         <span class="text-white font-semibold">Kitchen Countertops & Breakfast
                                             Bars</span>
                                     </div>
-                                    <div class="flex justify-between"><span class="text-slate-400">Porosity:</span>
-                                        <span class="text-teal-300 font-bold">Zero Absorption (Stain Proof)</span>
+                                    <div class="flex justify-between"><span class="text-sand-beige/80">Porosity:</span>
+                                        <span class="text-muted-gold font-bold">Zero Absorption (Stain Proof)</span>
                                     </div>
-                                    <div class="flex justify-between"><span class="text-slate-400">Heat
-                                            Tolerance:</span> <span class="text-emerald-400 font-semibold">High
+                                    <div class="flex justify-between"><span class="text-sand-beige/80">Heat
+                                            Tolerance:</span> <span class="text-muted-gold font-semibold">High
                                             Temperature Resistant</span></div>
                                 </div>
                             </div>
                         </div>
                         <div class="px-6 pb-6">
                             <button
-                                class="mat-detail-btn w-full bg-amber-600/20 hover:bg-amber-600 text-amber-300 hover:text-white border border-amber-500/30 text-xs font-bold py-2.5 rounded-lg transition"
+                                class="mat-detail-btn w-full bg-muted-gold/15 hover:bg-walnut text-muted-gold hover:text-white border border-muted-gold/35 text-xs font-bold py-2.5 rounded-lg transition"
                                 data-title="Engineered Quartz Countertops"
                                 data-desc="93% natural quartz stone combined with polymer resins. Offers anti-bacterial hygiene, zero oil absorption, and scratch resilience."
                                 data-specs="Seamless under-mount sink integration|Available in sparkle & marble veined patterns|Easy maintenance with simple soap water">View
@@ -593,36 +615,36 @@
         <section id="portfolio" class="py-20 bg-white overflow-hidden">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center mb-16">
-                    <h3 class="text-4xl font-bold heading-font text-gray-900 mb-4">Our Work</h3>
-                    <p class="text-xl text-gray-600">Recent projects that showcase our expertise</p>
+                    <h3 class="text-4xl font-bold heading-font text-charcoal mb-4">Our Work</h3>
+                    <p class="text-xl text-text-secondary">Recent projects that showcase our expertise</p>
                 </div>
 
                 <!-- Category Filter Tabs -->
                 <div class="flex flex-wrap justify-center gap-2 mb-10">
                     <button
-                        class="filter-btn bg-amber-600 text-white font-medium text-xs px-5 py-2.5 rounded-full transition shadow"
+                        class="filter-btn bg-walnut text-white font-medium text-xs px-5 py-2.5 rounded-full transition shadow"
                         data-filter="All">All Projects</button>
                     <button
-                        class="filter-btn bg-white border border-gray-200 text-gray-700 hover:text-amber-600 font-medium text-xs px-5 py-2.5 rounded-full transition"
+                        class="filter-btn bg-ivory border border-sand-beige text-charcoal hover:text-walnut font-medium text-xs px-5 py-2.5 rounded-full transition"
                         data-filter="Modular Kitchen">Modular Kitchen</button>
                     <button
-                        class="filter-btn bg-white border border-gray-200 text-gray-700 hover:text-amber-600 font-medium text-xs px-5 py-2.5 rounded-full transition"
+                        class="filter-btn bg-ivory border border-sand-beige text-charcoal hover:text-walnut font-medium text-xs px-5 py-2.5 rounded-full transition"
                         data-filter="Living Room">Living Room</button>
                     <button
-                        class="filter-btn bg-white border border-gray-200 text-gray-700 hover:text-amber-600 font-medium text-xs px-5 py-2.5 rounded-full transition"
+                        class="filter-btn bg-ivory border border-sand-beige text-charcoal hover:text-walnut font-medium text-xs px-5 py-2.5 rounded-full transition"
                         data-filter="Bedroom">Bedroom</button>
                     <button
-                        class="filter-btn bg-white border border-gray-200 text-gray-700 hover:text-amber-600 font-medium text-xs px-5 py-2.5 rounded-full transition"
+                        class="filter-btn bg-ivory border border-sand-beige text-charcoal hover:text-walnut font-medium text-xs px-5 py-2.5 rounded-full transition"
                         data-filter="Wardrobe">Wardrobes</button>
                     <button
-                        class="filter-btn bg-white border border-gray-200 text-gray-700 hover:text-amber-600 font-medium text-xs px-5 py-2.5 rounded-full transition"
+                        class="filter-btn bg-ivory border border-sand-beige text-charcoal hover:text-walnut font-medium text-xs px-5 py-2.5 rounded-full transition"
                         data-filter="Home Office">Home Office</button>
                 </div>
 
                 <div class="relative">
                     <button id="scroll-left" aria-label="Scroll Left"
                         class="absolute left-0 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white p-3 rounded-full shadow-lg z-10 transition-all hover:scale-110">
-                        <svg class="w-6 h-6 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-6 h-6 text-charcoal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
                         </svg>
                     </button>
@@ -634,40 +656,40 @@
 
                     <button id="scroll-right" aria-label="Scroll Right"
                         class="absolute right-0 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white p-3 rounded-full shadow-lg z-10 transition-all hover:scale-110">
-                        <svg class="w-6 h-6 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-6 h-6 text-charcoal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                         </svg>
                     </button>
                 </div>
 
                 <div class="text-center mt-6">
-                    <p class="text-gray-600">← Scroll to see more projects →</p>
+                    <p class="text-text-secondary">← Scroll to see more projects →</p>
                 </div>
             </div>
         </section>
 
         <!-- Before / After Transformation Slider -->
-        <section id="transformation" class="py-20 bg-gray-50 border-t border-gray-200">
+        <section id="transformation" class="py-20 bg-ivory border-t border-sand-beige">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid lg:grid-cols-12 gap-12 items-center">
                     <div class="lg:col-span-5 space-y-6">
-                        <h3 class="text-4xl font-bold heading-font text-gray-900">Witness Precision Transformation</h3>
-                        <p class="text-gray-600 text-lg leading-relaxed">
+                        <h3 class="text-4xl font-bold heading-font text-charcoal">Witness Precision Transformation</h3>
+                        <p class="text-text-secondary text-lg leading-relaxed">
                             See how 3D design planning and factory woodwork turn raw civil structures into luxury living
                             spaces.
                         </p>
-                        <div class="space-y-3 text-sm text-gray-700">
-                            <div class="p-3.5 rounded-lg bg-white border border-gray-200 flex items-start gap-3">
-                                <span class="text-amber-600 font-bold">1</span>
+                        <div class="space-y-3 text-sm text-charcoal/85">
+                            <div class="p-3.5 rounded-lg bg-white border border-sand-beige flex items-start gap-3">
+                                <span class="text-walnut font-bold">1</span>
                                 <div>
-                                    <strong class="text-gray-900 block font-semibold">Bare Civil Site (Before)</strong>
+                                    <strong class="text-charcoal block font-semibold">Bare Civil Site (Before)</strong>
                                     <span>Raw brick wall structure without customized storage.</span>
                                 </div>
                             </div>
-                            <div class="p-3.5 rounded-lg bg-amber-50 border border-amber-200 flex items-start gap-3">
-                                <span class="text-amber-600 font-bold">2</span>
+                            <div class="p-3.5 rounded-lg bg-soft-grey border border-sand-beige flex items-start gap-3">
+                                <span class="text-walnut font-bold">2</span>
                                 <div>
-                                    <strong class="text-amber-900 block font-semibold">VSK Modular Interior
+                                    <strong class="text-charcoal block font-semibold">VSK Modular Interior
                                         (After)</strong>
                                     <span>Seamless acrylic panelling & warm cove lighting.</span>
                                 </div>
@@ -680,12 +702,12 @@
                             <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1200&q=80"
                                 alt="After Transformation" class="ba-image">
                             <span
-                                class="absolute top-4 right-4 bg-amber-600 text-white font-bold text-xs px-3 py-1 rounded-full shadow">AFTER</span>
+                                class="absolute top-4 right-4 bg-walnut text-white font-bold text-xs px-3 py-1 rounded-full shadow">AFTER</span>
                             <div class="ba-overlay" id="ba-overlay">
                                 <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1200&q=80"
                                     alt="Before Transformation" class="ba-image" style="width: 100%; max-width: none;">
                                 <span
-                                    class="absolute top-4 left-4 bg-gray-900 text-white font-bold text-xs px-3 py-1 rounded-full shadow">BEFORE</span>
+                                    class="absolute top-4 left-4 bg-deep-black text-white font-bold text-xs px-3 py-1 rounded-full shadow">BEFORE</span>
                             </div>
                             <div class="ba-handle" id="ba-handle">
                                 <div class="ba-handle-button">
@@ -697,7 +719,7 @@
                                 </div>
                             </div>
                         </div>
-                        <p class="text-center text-xs text-gray-500 mt-3">◄ Drag handle horizontally to compare Before
+                        <p class="text-center text-xs text-text-secondary mt-3">◄ Drag handle horizontally to compare Before
                             vs After ►</p>
                     </div>
                 </div>
@@ -705,54 +727,54 @@
         </section>
 
         <!-- Why Choose VSK Interiors Section (Exact match to prompt text) -->
-        <section id="why-us" class="py-20 bg-gradient-to-br from-gray-900 to-gray-800 text-white">
+        <section id="why-us" class="py-20 bg-gradient-to-br from-deep-black to-dark-stone text-white">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center mb-16">
                     <h3 class="text-4xl font-bold heading-font mb-4">Why Choose VSK Interiors?</h3>
-                    <p class="text-xl text-gray-300">Your trusted partner for premium interior design</p>
+                    <p class="text-xl text-sand-beige">Your trusted partner for premium interior design</p>
                 </div>
                 <div class="grid md:grid-cols-3 gap-8">
                     <div class="text-center">
-                        <div class="w-16 h-16 bg-amber-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <div class="w-16 h-16 bg-walnut rounded-full flex items-center justify-center mx-auto mb-4">
                             <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                             </svg>
                         </div>
                         <h4 class="text-xl font-bold mb-2">High quality material</h4>
-                        <p class="text-gray-300 text-sm">Long-lasting quality on all projects</p>
+                        <p class="text-sand-beige text-sm">Long-lasting quality on all projects</p>
                     </div>
                     <div class="text-center">
-                        <div class="w-16 h-16 bg-amber-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <div class="w-16 h-16 bg-walnut rounded-full flex items-center justify-center mx-auto mb-4">
                             <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                             </svg>
                         </div>
                         <h4 class="text-xl font-bold mb-2">180+ Happy Customers</h4>
-                        <p class="text-gray-300 text-sm">Trusted by families across all over Tamil nadu</p>
+                        <p class="text-sand-beige text-sm">Trusted by families across all over Tamil nadu</p>
                     </div>
                     <div class="text-center">
-                        <div class="w-16 h-16 bg-amber-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <div class="w-16 h-16 bg-walnut rounded-full flex items-center justify-center mx-auto mb-4">
                             <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                             </svg>
                         </div>
                         <h4 class="text-xl font-bold mb-2">Transparent Pricing</h4>
-                        <p class="text-gray-300 text-sm">No hidden costs, clear quotations</p>
+                        <p class="text-sand-beige text-sm">No hidden costs, clear quotations</p>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- Google Reviews Carousel Section -->
-        <section id="reviews" class="py-16 sm:py-20 bg-[#fbf8f3] border-t border-gray-200/70">
+        <section id="reviews" class="py-16 sm:py-20 bg-soft-grey border-t border-sand-beige">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <!-- Header Row -->
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-10">
-                    <h3 class="text-3xl sm:text-4xl font-bold heading-font text-gray-900">
-                        VSK Interiors <span class="font-normal text-amber-700/80">Reviews</span>
+                    <h3 class="text-3xl sm:text-4xl font-bold heading-font text-charcoal">
+                        VSK Interiors <span class="font-normal text-walnut">Reviews</span>
                     </h3>
                     <a href="https://maps.app.goo.gl/tFR2idLF5qcrRpMh6" target="_blank" rel="noopener noreferrer"
                         class="inline-flex items-center gap-3 group w-fit"
@@ -768,12 +790,12 @@
                             <path fill="#34A853"
                                 d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
                         </svg>
-                        <span class="text-3xl font-bold text-gray-900 leading-none">4.8</span>
+                        <span class="text-3xl font-bold text-charcoal leading-none">4.8</span>
                         <div class="flex flex-col leading-tight">
-                            <div class="flex items-center gap-0.5 text-amber-500 text-base">
+                            <div class="flex items-center gap-0.5 text-walnut text-base">
                                 <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
                             </div>
-                            <span class="text-xs text-gray-600 font-medium group-hover:underline">11 reviews</span>
+                            <span class="text-xs text-text-secondary font-medium group-hover:underline">11 reviews</span>
                         </div>
                     </a>
                 </div>
@@ -781,8 +803,8 @@
                 <!-- Carousel Wrapper -->
                 <div class="relative">
                     <button id="reviews-prev" aria-label="Previous reviews"
-                        class="hidden sm:flex items-center justify-center absolute -left-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-white border border-gray-200 rounded-full shadow-md z-10 hover:bg-gray-50 transition">
-                        <svg class="w-5 h-5 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        class="hidden sm:flex items-center justify-center absolute -left-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-white border border-sand-beige rounded-full shadow-md z-10 hover:bg-ivory transition">
+                        <svg class="w-5 h-5 text-charcoal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
                         </svg>
                     </button>
@@ -792,8 +814,8 @@
                     </div>
 
                     <button id="reviews-next" aria-label="Next reviews"
-                        class="hidden sm:flex items-center justify-center absolute -right-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-white border border-gray-200 rounded-full shadow-md z-10 hover:bg-gray-50 transition">
-                        <svg class="w-5 h-5 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        class="hidden sm:flex items-center justify-center absolute -right-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-white border border-sand-beige rounded-full shadow-md z-10 hover:bg-ivory transition">
+                        <svg class="w-5 h-5 text-charcoal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                         </svg>
                     </button>
@@ -802,39 +824,39 @@
         </section>
 
         <!-- Contact Form Section -->
-        <section id="contact" class="py-20 bg-gray-50">
+        <section id="contact" class="py-20 bg-ivory">
             <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center mb-12">
-                    <h3 id="form-title" class="text-4xl font-bold heading-font text-gray-900 mb-4">Get Your Free
+                    <h3 id="form-title" class="text-4xl font-bold heading-font text-charcoal mb-4">Get Your Free
                         Consultation</h3>
-                    <p class="text-xl text-gray-600">Share your requirements and we'll get back to you within 24 hours
+                    <p class="text-xl text-text-secondary">Share your requirements and we'll get back to you within 24 hours
                     </p>
                 </div>
                 <form id="contact-form" class="bg-white rounded-2xl shadow-xl p-8 md:p-12">
                     <div class="grid md:grid-cols-2 gap-6 mb-6">
                         <div>
-                            <label for="name" class="block text-gray-700 font-medium mb-2">Full Name *</label>
+                            <label for="name" class="block text-charcoal font-medium mb-2">Full Name *</label>
                             <input type="text" id="name" name="name" required
-                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent transition"
+                                class="w-full px-4 py-3 border border-sand-beige bg-white text-charcoal rounded-lg focus:ring-2 focus:ring-walnut focus:border-transparent transition"
                                 placeholder="Enter your name">
                         </div>
                         <div>
-                            <label for="phone" class="block text-gray-700 font-medium mb-2">Phone Number *</label>
+                            <label for="phone" class="block text-charcoal font-medium mb-2">Phone Number *</label>
                             <input type="tel" id="phone" name="phone" required
-                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent transition"
+                                class="w-full px-4 py-3 border border-sand-beige bg-white text-charcoal rounded-lg focus:ring-2 focus:ring-walnut focus:border-transparent transition"
                                 placeholder="Enter your phone">
                         </div>
                     </div>
                     <div class="mb-6">
-                        <label for="email" class="block text-gray-700 font-medium mb-2">Email Address *</label>
+                        <label for="email" class="block text-charcoal font-medium mb-2">Email Address *</label>
                         <input type="email" id="email" name="email" required
-                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent transition"
+                            class="w-full px-4 py-3 border border-sand-beige bg-white text-charcoal rounded-lg focus:ring-2 focus:ring-walnut focus:border-transparent transition"
                             placeholder="Enter your email">
                     </div>
                     <div class="mb-6">
-                        <label for="service" class="block text-gray-700 font-medium mb-2">Service Required *</label>
+                        <label for="service" class="block text-charcoal font-medium mb-2">Service Required *</label>
                         <select id="service" name="service" required
-                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent transition">
+                            class="w-full px-4 py-3 border border-sand-beige bg-white text-charcoal rounded-lg focus:ring-2 focus:ring-walnut focus:border-transparent transition">
                             <option value="">Select a service</option>
                             <option value="Modular Kitchen">Modular Kitchen</option>
                             <option value="Wardrobes">Wardrobes</option>
@@ -845,20 +867,20 @@
                         </select>
                     </div>
                     <div class="mb-6">
-                        <label for="message" class="block text-gray-700 font-medium mb-2">Your Message</label>
+                        <label for="message" class="block text-charcoal font-medium mb-2">Your Message</label>
                         <textarea id="message" name="message" rows="4"
-                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent transition"
+                            class="w-full px-4 py-3 border border-sand-beige bg-white text-charcoal rounded-lg focus:ring-2 focus:ring-walnut focus:border-transparent transition"
                             placeholder="Tell us about your requirements..."></textarea>
                     </div>
                     <button type="submit" id="submit-btn"
-                        class="w-full bg-amber-600 text-white py-4 rounded-lg font-semibold text-lg hover:bg-amber-700 transition shadow-lg">
+                        class="w-full bg-walnut text-white py-4 rounded-lg font-semibold text-lg hover:bg-walnut-hover transition shadow-lg">
                         Submit Enquiry </button>
                 </form>
             </div>
         </section>
 
         <!-- Footer Section -->
-        <footer class="bg-gray-900 text-white py-12">
+        <footer class="bg-deep-black text-white py-12">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid md:grid-cols-3 gap-8 mb-8">
                     <div>
@@ -866,30 +888,30 @@
                             <img src="./logo.png" alt="VSK Interiors Logo" class="h-10 w-auto object-contain">
                             <h4 class="text-2xl font-bold heading-font text-white">VSK Interiors</h4>
                         </div>
-                        <p class="text-gray-400 text-sm">Creating beautiful spaces that inspire and delight.</p>
+                        <p class="text-sand-beige text-sm">Creating beautiful spaces that inspire and delight.</p>
                     </div>
                     <div>
                         <h5 class="text-lg font-bold mb-4 text-white">Contact Us</h5>
-                        <ul class="space-y-2 text-gray-400 text-sm">
+                        <ul class="space-y-2 text-sand-beige text-sm">
                             <li>📍 Ambattur, Chennai, Tamil Nadu</li>
                             <li>📞 +91 8838635463 / +91 9444326403</li>
                             <li>✉️ info@vskinteriorambt.com</li>
                             <li><a href="https://www.instagram.com/vsk__.interiors/" target="_blank"
-                                    class="hover:text-amber-400 transition">👆 Click here to follow us on Instagram</a>
+                                    class="hover:text-muted-gold transition">👆 Click here to follow us on Instagram</a>
                             </li>
                         </ul>
                     </div>
                     <div>
                         <h5 class="text-lg font-bold mb-4 text-white">Quick Links</h5>
-                        <ul class="space-y-2 text-gray-400 text-sm">
-                            <li><a href="#services" class="hover:text-amber-400 transition">Services</a></li>
-                            <li><a href="#portfolio" class="hover:text-amber-400 transition">Portfolio</a></li>
-                            <li><a href="#contact" class="hover:text-amber-400 transition">Contact</a></li>
+                        <ul class="space-y-2 text-sand-beige text-sm">
+                            <li><a href="#services" class="hover:text-muted-gold transition">Services</a></li>
+                            <li><a href="#portfolio" class="hover:text-muted-gold transition">Portfolio</a></li>
+                            <li><a href="#contact" class="hover:text-muted-gold transition">Contact</a></li>
                         </ul>
                     </div>
                 </div>
-                <div class="border-t border-gray-800 pt-8 text-center">
-                    <p id="footer-text" class="text-gray-400 text-sm">© 2026 VSK Interiors. All rights reserved. Crafted
+                <div class="border-t border-dark-stone pt-8 text-center">
+                    <p id="footer-text" class="text-sand-beige/80 text-sm">© 2026 VSK Interiors. All rights reserved. Crafted
                         with care in Ambattur, Chennai.</p>
                 </div>
             </div>
@@ -901,22 +923,22 @@
     <div id="lightbox-modal" class="modal-backdrop fixed inset-0 z-[999] flex items-center justify-center p-4 sm:p-6">
         <div class="modal-content max-w-4xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl relative">
             <button id="lightbox-close" aria-label="Close modal"
-                class="absolute top-4 right-4 bg-gray-100 hover:bg-red-600 hover:text-white text-gray-800 w-10 h-10 rounded-full flex items-center justify-center text-xl transition z-10 shadow font-bold">✕</button>
+                class="absolute top-4 right-4 bg-soft-grey hover:bg-charcoal hover:text-white text-charcoal w-10 h-10 rounded-full flex items-center justify-center text-xl transition z-10 shadow font-bold">✕</button>
             <div class="grid md:grid-cols-12">
-                <div class="md:col-span-7 bg-gray-900 h-72 md:h-[480px]">
+                <div class="md:col-span-7 bg-deep-black h-72 md:h-[480px]">
                     <img id="lightbox-image" src="" alt="Portfolio Image" class="w-full h-full object-cover">
                 </div>
                 <div class="md:col-span-5 p-6 sm:p-8 flex flex-col justify-between space-y-6">
                     <div class="space-y-3">
                         <span id="lightbox-category"
-                            class="inline-block px-3 py-1 bg-amber-100 text-amber-800 text-xs font-bold rounded-full"></span>
-                        <h4 id="lightbox-title" class="text-2xl font-bold heading-font text-gray-900"></h4>
-                        <p id="lightbox-location" class="text-xs text-gray-500 font-semibold"></p>
-                        <p id="lightbox-desc" class="text-xs text-gray-600 leading-relaxed font-normal"></p>
+                            class="inline-block px-3 py-1 bg-ivory text-walnut border border-sand-beige text-xs font-bold rounded-full"></span>
+                        <h4 id="lightbox-title" class="text-2xl font-bold heading-font text-charcoal"></h4>
+                        <p id="lightbox-location" class="text-xs text-text-secondary font-semibold"></p>
+                        <p id="lightbox-desc" class="text-xs text-text-secondary leading-relaxed font-normal"></p>
                     </div>
-                    <div class="space-y-3 pt-4 border-t border-gray-100">
+                    <div class="space-y-3 pt-4 border-t border-soft-grey">
                         <a id="lightbox-enquire-btn" href="#" target="_blank"
-                            class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-3.5 px-4 rounded-lg flex items-center justify-center gap-2 text-xs transition shadow">
+                            class="w-full bg-walnut hover:bg-walnut-hover text-white font-bold py-3.5 px-4 rounded-lg flex items-center justify-center gap-2 text-xs transition shadow">
                             <span>Enquire About This Design on WhatsApp</span>
                         </a>
                     </div>
@@ -929,41 +951,41 @@
     <div id="service-modal" class="modal-backdrop fixed inset-0 z-[999] flex items-center justify-center p-4 sm:p-6">
         <div class="modal-content max-w-2xl w-full bg-white rounded-2xl p-6 sm:p-8 shadow-2xl relative space-y-6">
             <button id="service-modal-close" aria-label="Close Modal"
-                class="absolute top-4 right-4 bg-gray-100 hover:bg-red-600 hover:text-white text-gray-800 w-9 h-9 rounded-full flex items-center justify-center transition shadow font-bold">✕</button>
+                class="absolute top-4 right-4 bg-soft-grey hover:bg-charcoal hover:text-white text-charcoal w-9 h-9 rounded-full flex items-center justify-center transition shadow font-bold">✕</button>
             <div>
-                <span class="text-amber-800 text-xs font-bold uppercase tracking-wider">Material & Technical
+                <span class="text-walnut text-xs font-bold uppercase tracking-wider">Material & Technical
                     Specifications</span>
-                <h4 id="service-modal-title" class="text-2xl font-bold heading-font text-gray-900 mt-1"></h4>
+                <h4 id="service-modal-title" class="text-2xl font-bold heading-font text-charcoal mt-1"></h4>
             </div>
-            <div class="space-y-3 text-xs text-gray-800 bg-gray-50 p-5 rounded-xl border border-gray-200">
-                <div class="grid grid-cols-3 gap-2 py-1 border-b border-gray-200">
-                    <span class="font-bold text-gray-900">Primary Core:</span>
-                    <span id="service-modal-materials" class="col-span-2 text-amber-800 font-semibold"></span>
+            <div class="space-y-3 text-xs text-charcoal bg-ivory p-5 rounded-xl border border-sand-beige">
+                <div class="grid grid-cols-3 gap-2 py-1 border-b border-sand-beige">
+                    <span class="font-bold text-charcoal">Primary Core:</span>
+                    <span id="service-modal-materials" class="col-span-2 text-walnut font-semibold"></span>
                 </div>
-                <div class="grid grid-cols-3 gap-2 py-1 border-b border-gray-200">
-                    <span class="font-bold text-gray-900">Hardware Brands:</span>
-                    <span id="service-modal-hardware" class="col-span-2 text-gray-700"></span>
+                <div class="grid grid-cols-3 gap-2 py-1 border-b border-sand-beige">
+                    <span class="font-bold text-charcoal">Hardware Brands:</span>
+                    <span id="service-modal-hardware" class="col-span-2 text-text-secondary"></span>
                 </div>
-                <div class="grid grid-cols-3 gap-2 py-1 border-b border-gray-200">
-                    <span class="font-bold text-gray-900">Finish Options:</span>
-                    <span id="service-modal-finishes" class="col-span-2 text-gray-700"></span>
+                <div class="grid grid-cols-3 gap-2 py-1 border-b border-sand-beige">
+                    <span class="font-bold text-charcoal">Finish Options:</span>
+                    <span id="service-modal-finishes" class="col-span-2 text-text-secondary"></span>
                 </div>
-                <div class="grid grid-cols-3 gap-2 py-1 border-b border-gray-200">
-                    <span class="font-bold text-gray-900">Warranty Term:</span>
-                    <span id="service-modal-warranty" class="col-span-2 text-emerald-700 font-bold"></span>
+                <div class="grid grid-cols-3 gap-2 py-1 border-b border-sand-beige">
+                    <span class="font-bold text-charcoal">Warranty Term:</span>
+                    <span id="service-modal-warranty" class="col-span-2 text-walnut font-bold"></span>
                 </div>
                 <div class="grid grid-cols-3 gap-2 py-1">
-                    <span class="font-bold text-gray-900">Handover Timeline:</span>
-                    <span id="service-modal-timeline" class="col-span-2 text-amber-800 font-bold"></span>
+                    <span class="font-bold text-charcoal">Handover Timeline:</span>
+                    <span id="service-modal-timeline" class="col-span-2 text-walnut font-bold"></span>
                 </div>
             </div>
             <div>
-                <h5 class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-2">Key Engineering Highlights
+                <h5 class="text-xs font-bold text-charcoal uppercase tracking-wider mb-2">Key Engineering Highlights
                 </h5>
-                <ul id="service-modal-highlights" class="space-y-1.5 text-xs text-gray-700"></ul>
+                <ul id="service-modal-highlights" class="space-y-1.5 text-xs text-charcoal/85"></ul>
             </div>
             <a href="#contact" onclick="document.getElementById('service-modal').classList.remove('active');"
-                class="w-full block text-center bg-amber-600 hover:bg-amber-700 text-white font-bold py-3.5 rounded-lg text-xs transition shadow">
+                class="w-full block text-center bg-walnut hover:bg-walnut-hover text-white font-bold py-3.5 rounded-lg text-xs transition shadow">
                 Get Quotation for this Service →
             </a>
         </div>
@@ -972,26 +994,26 @@
     <!-- Material Technical Spec Modal -->
     <div id="mat-spec-modal" class="modal-backdrop fixed inset-0 z-[999] flex items-center justify-center p-4 sm:p-6">
         <div
-            class="modal-content max-w-xl w-full bg-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-2xl relative space-y-6 border border-slate-700">
+            class="modal-content max-w-xl w-full bg-deep-black text-white rounded-2xl p-6 sm:p-8 shadow-2xl relative space-y-6 border border-dark-stone">
             <button id="mat-spec-close" aria-label="Close Modal"
-                class="absolute top-4 right-4 bg-slate-800 hover:bg-red-600 hover:text-white text-slate-300 w-9 h-9 rounded-full flex items-center justify-center transition shadow font-bold">✕</button>
+                class="absolute top-4 right-4 bg-dark-stone hover:bg-walnut hover:text-white text-sand-beige w-9 h-9 rounded-full flex items-center justify-center transition shadow font-bold">✕</button>
             <div>
-                <span class="text-amber-400 text-xs font-bold uppercase tracking-wider">Certified Technical
+                <span class="text-muted-gold text-xs font-bold uppercase tracking-wider">Certified Technical
                     Specifications</span>
                 <h4 id="mat-spec-title" class="text-2xl font-bold heading-font text-white mt-1"></h4>
             </div>
             <p id="mat-spec-desc"
-                class="text-xs text-slate-300 leading-relaxed bg-slate-800/80 p-4 rounded-xl border border-slate-700/80">
+                class="text-xs text-soft-grey leading-relaxed bg-dark-stone p-4 rounded-xl border border-sand-beige/20">
             </p>
             <div>
-                <h5 class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-2.5">Key Performance
+                <h5 class="text-xs font-bold text-muted-gold uppercase tracking-wider mb-2.5">Key Performance
                     Specifications</h5>
-                <ul id="mat-spec-list" class="space-y-2 text-xs text-slate-200"></ul>
+                <ul id="mat-spec-list" class="space-y-2 text-xs text-soft-grey"></ul>
             </div>
             <a id="mat-spec-wa-btn"
                 href="https://wa.me/918838635463?text=Hi%20VSK%20Interiors%2C%20I'm%20interested%20in%20material%20specifications"
                 target="_blank"
-                class="w-full block text-center bg-amber-600 hover:bg-amber-700 text-white font-bold py-3.5 rounded-lg text-xs transition shadow">
+                class="w-full block text-center bg-walnut hover:bg-walnut-hover text-white font-bold py-3.5 rounded-lg text-xs transition shadow">
                 Inquire About This Material on WhatsApp →
             </a>
         </div>
@@ -1000,30 +1022,30 @@
     <!-- WhatsApp Floating Button Widget -->
     <div id="whatsapp-popup" class="whatsapp-popup">
         <div id="whatsapp-popup-card"
-            class="hidden mb-4 w-72 sm:w-80 bg-white border border-gray-200 rounded-2xl shadow-2xl p-4 space-y-3 relative text-gray-900">
+            class="hidden mb-4 w-72 sm:w-80 bg-white border border-sand-beige rounded-2xl shadow-2xl p-4 space-y-3 relative text-charcoal">
             <button id="whatsapp-card-close" aria-label="Close Chat Popup"
-                class="absolute top-3 right-3 text-gray-400 hover:text-gray-800 text-xs font-bold">✕</button>
-            <div class="flex items-center space-x-3 border-b border-gray-100 pb-3">
+                class="absolute top-3 right-3 text-text-secondary hover:text-charcoal text-xs font-bold">✕</button>
+            <div class="flex items-center space-x-3 border-b border-soft-grey pb-3">
                 <div
-                    class="w-10 h-10 rounded-full bg-white border border-amber-500/30 p-1 flex items-center justify-center overflow-hidden shadow-sm">
+                    class="w-10 h-10 rounded-full bg-white border border-sand-beige p-1 flex items-center justify-center overflow-hidden shadow-sm">
                     <img src="./logo.png" alt="VSK Interiors Logo" class="w-full h-full object-contain">
                 </div>
                 <div>
-                    <p class="text-xs font-bold text-gray-900">VSK Interiors Support</p>
+                    <p class="text-xs font-bold text-charcoal">VSK Interiors Support</p>
                     <p class="text-[10px] text-emerald-600 font-semibold">● Online | Ambattur Studio</p>
                 </div>
             </div>
-            <p class="text-xs text-gray-600">Hi there! 👋 Looking for interior design services in Ambattur, Chennai? How
+            <p class="text-xs text-text-secondary">Hi there! 👋 Looking for interior design services in Ambattur, Chennai? How
                 can we help?</p>
             <div class="space-y-1.5 pt-1">
                 <a href="https://wa.me/918838635463?text=Hi%20VSK%20Interiors%2C%20I'm%20interested%20in%20Modular%20Kitchen%20design"
                     target="_blank"
-                    class="block w-full text-left bg-gray-50 hover:bg-emerald-600 hover:text-white p-2 rounded-lg text-[11px] text-gray-800 transition border border-gray-200 font-medium">
+                    class="block w-full text-left bg-ivory hover:bg-walnut hover:text-white p-2 rounded-lg text-[11px] text-charcoal transition border border-sand-beige font-medium">
                     🍳 Modular Kitchen Pricing & Designs
                 </a>
                 <a href="https://wa.me/918838635463?text=Hi%20VSK%20Interiors%2C%20I%20want%20to%20schedule%20a%20free%20site%20measurement"
                     target="_blank"
-                    class="block w-full text-left bg-gray-50 hover:bg-emerald-600 hover:text-white p-2 rounded-lg text-[11px] text-gray-800 transition border border-gray-200 font-medium">
+                    class="block w-full text-left bg-ivory hover:bg-walnut hover:text-white p-2 rounded-lg text-[11px] text-charcoal transition border border-sand-beige font-medium">
                     📐 Book Free Site Measurement in Ambattur
                 </a>
             </div>

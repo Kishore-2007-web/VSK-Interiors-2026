@@ -390,7 +390,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const items = filter === 'All' ? portfolioData : portfolioData.filter(item => item.category === filter);
 
       if (items.length === 0) {
-        portfolioCarousel.innerHTML = `<div class="p-8 text-center text-gray-500 w-full">No projects found for this category.</div>`;
+        portfolioCarousel.innerHTML = `<div class="p-8 text-center text-text-secondary w-full">No projects found for this category.</div>`;
         return;
       }
 
@@ -401,13 +401,13 @@ document.addEventListener('DOMContentLoaded', () => {
         card.innerHTML = `
           <div class="relative overflow-hidden rounded-2xl shadow-xl transform transition-all duration-300 group-hover:-translate-y-2 group-hover:shadow-2xl">
             <img src="${item.img}" alt="${item.title}" class="h-96 w-full object-cover transition duration-500 group-hover:scale-105" onerror="this.onerror=null; this.src='${item.fallback}';">
-            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent flex items-end">
+            <div class="absolute inset-0 bg-gradient-to-t from-deep-black/90 via-deep-black/30 to-transparent flex items-end">
               <div class="p-6 text-white w-full">
-                <span class="inline-block px-3 py-1 bg-amber-600/80 backdrop-blur-md text-amber-100 text-xs font-semibold rounded-full mb-2">${item.category} • ${item.year}</span>
-                <p class="font-bold text-xl heading-font group-hover:text-amber-400 transition">${item.title}</p>
-                <p class="text-gray-300 text-xs mt-1 flex justify-between items-center">
+                <span class="inline-block px-3 py-1 bg-walnut/85 backdrop-blur-md text-ivory text-xs font-semibold rounded-full mb-2">${item.category} • ${item.year}</span>
+                <p class="font-bold text-xl heading-font group-hover:text-muted-gold transition">${item.title}</p>
+                <p class="text-soft-grey text-xs mt-1 flex justify-between items-center">
                   <span>📍 ${item.location}</span>
-                  <span class="text-amber-400 font-semibold">View Details →</span>
+                  <span class="text-muted-gold font-semibold">View Details →</span>
                 </p>
               </div>
             </div>
@@ -435,11 +435,11 @@ document.addEventListener('DOMContentLoaded', () => {
     filterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         filterBtns.forEach(b => {
-          b.classList.remove('bg-amber-600', 'text-white');
-          b.classList.add('bg-slate-900', 'text-slate-300', 'border', 'border-slate-800');
+          b.classList.remove('bg-walnut', 'text-white');
+          b.classList.add('bg-ivory', 'text-charcoal', 'border', 'border-sand-beige', 'hover:text-walnut');
         });
-        btn.classList.remove('bg-slate-900', 'text-slate-300', 'border', 'border-slate-800');
-        btn.classList.add('bg-amber-600', 'text-white');
+        btn.classList.remove('bg-ivory', 'text-charcoal', 'border', 'border-sand-beige', 'hover:text-walnut');
+        btn.classList.add('bg-walnut', 'text-white');
         renderPortfolio(btn.getAttribute('data-filter'));
       });
     });
@@ -511,7 +511,7 @@ document.addEventListener('DOMContentLoaded', () => {
       serviceModalWarranty.textContent = specs.warranty;
       serviceModalTimeline.textContent = specs.timeline;
 
-      serviceModalHighlights.innerHTML = specs.highlights.map(h => `<li class="flex items-center text-slate-300"><span class="text-amber-400 mr-2 font-bold">✓</span> ${h}</li>`).join('');
+      serviceModalHighlights.innerHTML = specs.highlights.map(h => `<li class="flex items-center text-charcoal"><span class="text-walnut mr-2 font-bold">✓</span> ${h}</li>`).join('');
 
       serviceModal.classList.add('active');
       document.body.style.overflow = 'hidden';
@@ -596,7 +596,7 @@ document.addEventListener('DOMContentLoaded', () => {
       setTimeout(() => {
         submitBtn.disabled = false;
         submitBtn.innerHTML = `✓ Enquiry Submitted!`;
-        submitBtn.classList.remove('from-amber-500', 'to-amber-700');
+        submitBtn.classList.remove('bg-walnut', 'hover:bg-walnut-hover');
         submitBtn.classList.add('bg-emerald-600');
 
         showToast(`Thank you ${name}! Your consultation request has been received. Our team will contact you at ${phone} within 24 hours.`, 'success');
@@ -611,7 +611,7 @@ document.addEventListener('DOMContentLoaded', () => {
           contactForm.reset();
           submitBtn.innerHTML = `Submit Consultation Request`;
           submitBtn.classList.remove('bg-emerald-600');
-          submitBtn.classList.add('from-amber-500', 'to-amber-700');
+          submitBtn.classList.add('bg-walnut', 'hover:bg-walnut-hover');
         }, 1500);
 
       }, 1200);
@@ -679,12 +679,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const category = btn.getAttribute('data-mat-category');
 
         materialTabBtns.forEach(b => {
-          b.classList.remove('bg-amber-600', 'text-white', 'shadow-lg');
-          b.classList.add('bg-slate-800', 'text-slate-300', 'border', 'border-slate-700');
+          b.classList.remove('bg-walnut', 'text-white', 'shadow-lg');
+          b.classList.add('bg-dark-stone', 'text-sand-beige', 'border', 'border-sand-beige/25');
         });
 
-        btn.classList.remove('bg-slate-800', 'text-slate-300', 'border', 'border-slate-700');
-        btn.classList.add('bg-amber-600', 'text-white', 'shadow-lg');
+        btn.classList.remove('bg-dark-stone', 'text-sand-beige', 'border', 'border-sand-beige/25');
+        btn.classList.add('bg-walnut', 'text-white', 'shadow-lg');
 
         materialCards.forEach(card => {
           const cardCat = card.getAttribute('data-category');
@@ -720,9 +720,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const specs = specsRaw.split('|').filter(s => s.trim() !== '');
       matSpecList.innerHTML = specs.map(s => `
-        <li class="flex items-start gap-2 bg-slate-800 p-2.5 rounded-lg border border-slate-700/60">
-          <span class="text-amber-400 font-bold">✓</span>
-          <span class="text-slate-200">${s.trim()}</span>
+        <li class="flex items-start gap-2 bg-dark-stone p-2.5 rounded-lg border border-sand-beige/20">
+          <span class="text-muted-gold font-bold">✓</span>
+          <span class="text-soft-grey">${s.trim()}</span>
         </li>
       `).join('');
 
@@ -826,24 +826,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
     reviewsCarousel.innerHTML = googleReviews.map((review) => {
       const stars = Array.from({ length: 5 }, (_, i) =>
-        `<span class="${i < review.rating ? 'text-amber-500' : 'text-gray-300'}">★</span>`
+          `<span class="${i < review.rating ? 'text-walnut' : 'text-sand-beige'}">★</span>`
       ).join('');
       return `
-        <article class="flex-none w-[280px] sm:w-[300px] bg-white rounded-md p-6 shadow-sm border border-gray-100 flex flex-col justify-between">
+        <article class="flex-none w-[280px] sm:w-[300px] bg-white rounded-md p-6 shadow-sm border border-sand-beige/60 flex flex-col justify-between">
           <div>
             <div class="flex items-center gap-3 mb-4">
-              <div class="w-11 h-11 rounded-full bg-[#f0ebe3] text-gray-800 font-semibold text-sm flex items-center justify-center flex-shrink-0">
+              <div class="w-11 h-11 rounded-full bg-ivory text-charcoal font-semibold text-sm flex items-center justify-center flex-shrink-0">
                 ${review.initials}
               </div>
               <div class="min-w-0">
-                <h4 class="font-semibold text-gray-900 text-sm truncate">${review.name}</h4>
+                <h4 class="font-semibold text-charcoal text-sm truncate">${review.name}</h4>
                 <div class="flex items-center gap-0.5 text-sm leading-none mt-1">${stars}</div>
               </div>
             </div>
-            <p class="text-gray-600 text-sm leading-relaxed line-clamp-4">${review.text}</p>
+            <p class="text-text-secondary text-sm leading-relaxed line-clamp-4">${review.text}</p>
           </div>
           <a href="${googleMapsUrl}" target="_blank" rel="noopener noreferrer"
-            class="mt-4 text-xs font-medium text-gray-800 underline hover:text-amber-600 transition w-fit">
+            class="mt-4 text-xs font-medium text-charcoal underline hover:text-walnut transition w-fit">
             View more
           </a>
         </article>

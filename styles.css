@@ -1,10 +1,31 @@
-﻿/* VSK Interiors - Custom Styling System */
+/* VSK Interiors - Custom Styling System */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* Primary Brand Palette */
+  --color-warm-ivory: #F3EFE7;
+  --color-charcoal: #292824;
+  --color-warm-walnut: #A17C5A;
+  --color-warm-walnut-hover: #8B6849;
+
+  /* Secondary Brand Palette */
+  --color-sand-beige: #D8CDBD;
+  --color-soft-grey: #E5E2DC;
+  --color-white: #FFFFFF;
+
+  /* Dark Section Palette */
+  --color-deep-black: #1D1D1B;
+  --color-dark-stone: #35332F;
+  --color-muted-gold: #C5A47E;
+
+  /* Semantic Text Shades */
+  --color-text-secondary: #5A5750;
+}
 
 body {
   font-family: 'Inter', sans-serif;
-  background-color: #ffffff;
-  color: #111827;
+  background-color: var(--color-warm-ivory);
+  color: var(--color-charcoal);
   margin: 0;
   padding: 0;
   line-height: 1.6;
@@ -41,7 +62,7 @@ h4 {
 /* Hero Dark Ambient Photography Overlay */
 .hero-gradient {
   min-height: calc(75vh + 30px);
-  background: linear-gradient(135deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.65) 100%),
+    background: linear-gradient(135deg, rgba(29, 29, 27, 0.48) 0%, rgba(29, 29, 27, 0.72) 100%),
     url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat !important;
 }
 
@@ -52,7 +73,7 @@ h4 {
 
 .service-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 20px 40px rgba(29, 29, 27, 0.12);
 }
 
 /* Hide Scrollbars */
@@ -79,7 +100,7 @@ body::-webkit-scrollbar,
   overflow: hidden;
   border-radius: 1.25rem;
   user-select: none;
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 15px 35px rgba(29, 29, 27, 0.12);
 }
 
 .ba-image {
@@ -106,10 +127,10 @@ body::-webkit-scrollbar,
   bottom: 0;
   left: 50%;
   width: 4px;
-  background: #ffffff;
+  background: var(--color-white);
   cursor: ew-resize;
   z-index: 20;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 10px rgba(29, 29, 27, 0.5);
 }
 
 .ba-handle-button {
@@ -120,13 +141,13 @@ body::-webkit-scrollbar,
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: #d97706;
-  color: white;
+  background: var(--color-warm-walnut);
+  color: var(--color-white);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 15px rgba(217, 119, 6, 0.6);
-  border: 2px solid white;
+  box-shadow: 0 4px 15px rgba(161, 124, 90, 0.55);
+  border: 2px solid var(--color-white);
 }
 
 /* WhatsApp Widget Animations */
@@ -205,7 +226,7 @@ body::-webkit-scrollbar,
   opacity: 0;
   visibility: hidden;
   transition: all 0.3s ease;
-  background-color: rgba(0, 0, 0, 0.7);
+  background-color: rgba(29, 29, 27, 0.72);
 }
 
 .modal-backdrop.active {
@@ -216,8 +237,7 @@ body::-webkit-scrollbar,
 .modal-content {
   transform: scale(0.95) translateY(20px);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  background: #ffffff;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 25px 50px -12px rgba(29, 29, 27, 0.28);
 }
 
 .modal-backdrop.active .modal-content {
