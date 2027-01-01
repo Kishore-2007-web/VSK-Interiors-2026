@@ -22,7 +22,7 @@ Website upgrade progress
 2. Overall website improvements
 
 0/8 completed
-[ ] Improve website fonts and typography.
+[ done] Improve website fonts and typography.
 [ ] Update the colour theme and colour patterns.
 [ ] Add additional animations throughout the website.
 [ ] Add background animations.
