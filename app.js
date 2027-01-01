@@ -671,6 +671,62 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', checkCounters);
   checkCounters();
 
+  // --- Why Choose VSK Interiors Entrance & 180+ Counter ---
+  const whyUsSection = document.getElementById('why-us');
+  const whyUsCounter = document.getElementById('why-us-counter');
+
+  if (whyUsSection) {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let whyUsAnimated = false;
+
+    const animateWhyUsCounter = () => {
+      if (!whyUsCounter) return;
+      const target = parseInt(whyUsCounter.getAttribute('data-target'), 10) || 180;
+      if (prefersReducedMotion) {
+        whyUsCounter.textContent = target;
+        return;
+      }
+
+      const duration = 1200;
+      const startTime = performance.now();
+      whyUsCounter.textContent = '0';
+
+      const step = (now) => {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        whyUsCounter.textContent = Math.round(eased * target);
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        } else {
+          whyUsCounter.textContent = target;
+        }
+      };
+
+      requestAnimationFrame(step);
+    };
+
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      whyUsSection.classList.add('why-us-visible');
+      animateWhyUsCounter();
+    } else {
+      whyUsSection.classList.add('why-us-ready');
+
+      const whyUsObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && !whyUsAnimated) {
+            whyUsAnimated = true;
+            whyUsSection.classList.add('why-us-visible');
+            animateWhyUsCounter();
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.25 });
+
+      whyUsObserver.observe(whyUsSection);
+    }
+  }
+
   // --- Material & Finish Explorer Guide Tab Filter & Modal ---
   const materialTabBtns = document.querySelectorAll('.material-tab-btn');
   const materialCards = document.querySelectorAll('.material-card');
